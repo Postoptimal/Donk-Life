@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjw5yg0uqdqnr"]
 
-[ext_resource type="Script" uid="uid://dia4wnmswadnw" path="res://Scenes/Transition/uis_trans.gd" id="1_2u4se"]
+[ext_resource type="Script" uid="uid://dia4wnmswadnw" path="res://Scripts/UIS_trans.gd" id="1_2u4se"]
 [ext_resource type="Shader" uid="uid://d14ytxqtmqqjo" path="res://Assets/transition.gdshader" id="2_oufur"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_17e4v"]

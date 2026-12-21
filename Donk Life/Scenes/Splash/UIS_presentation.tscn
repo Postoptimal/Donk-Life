@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dtfucc3b18711"]
 
-[ext_resource type="Script" uid="uid://c66kf4esn6oon" path="res://Scenes/Splash/uis_presentation.gd" id="1_y4ex2"]
+[ext_resource type="Script" uid="uid://c66kf4esn6oon" path="res://Scenes/Splash/UIS_presentation.gd" id="1_y4ex2"]
 [ext_resource type="Texture2D" uid="uid://mldpw3rwpeso" path="res://Assets/T_HomePlacehodler.png" id="2_7d5ju"]
 
 [node name="uis_presentation" type="CanvasLayer" unique_id=1950257846]

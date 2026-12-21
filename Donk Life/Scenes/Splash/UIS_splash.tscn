@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4iq6kk17dfq1"]
 
-[ext_resource type="Script" uid="uid://bs1v2tye7r6n0" path="res://Scenes/Splash/uis_splash.gd" id="1_dp55m"]
+[ext_resource type="Script" uid="uid://bs1v2tye7r6n0" path="res://Scenes/Splash/UIS_splash.gd" id="1_dp55m"]
 [ext_resource type="Texture2D" uid="uid://0yv48splf33e" path="res://Assets/Lobby/Placeholders/Cloud1.PNG" id="2_110af"]
 [ext_resource type="Texture2D" uid="uid://bqb1knbeocw5p" path="res://Assets/Lobby/Placeholders/Cloud2.PNG" id="3_y5sb5"]
 [ext_resource type="Texture2D" uid="uid://d1hfnh1vup6a1" path="res://Assets/Lobby/Placeholders/Cloud3.PNG" id="4_dp55m"]
@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://57r58u6uiuig" path="res://Assets/Player/Swimming sheet.png" id="14_qm53q"]
 [ext_resource type="FontFile" uid="uid://bntnxpe8bqmcj" path="res://Assets/DarumadropOne-Regular.ttf" id="15_r703e"]
 [ext_resource type="Texture2D" uid="uid://cfvnsq8jeoept" path="res://Assets/Lobby/Placeholders/Sugar cubes.PNG" id="17_iaqlc"]
-[ext_resource type="PackedScene" uid="uid://dtfucc3b18711" path="res://Scenes/Splash/uis_presentation.tscn" id="18_pmcif"]
+[ext_resource type="PackedScene" uid="uid://dtfucc3b18711" path="res://Scenes/Splash/UIS_presentation.tscn" id="18_pmcif"]
 [ext_resource type="PackedScene" uid="uid://mw8ejjkh1jvy" path="res://Scenes/Settings/uis_settings.tscn" id="19_vqfxo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w51f7"]

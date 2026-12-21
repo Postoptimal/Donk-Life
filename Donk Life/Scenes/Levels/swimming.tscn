@@ -1,36 +1,40 @@
 [gd_scene format=3 uid="uid://d2a3np5pxolqs"]
 
-[ext_resource type="Script" uid="uid://hjswwggke04k" path="res://Scenes/Levels/running.gd" id="1_yuxu6"]
-[ext_resource type="FontFile" uid="uid://isx50xagv0q4" path="res://Assets/child-hood.regular.otf" id="2_ki0tn"]
+[ext_resource type="Texture2D" uid="uid://c0f18ht23bhi4" path="res://Assets/Lobby/Placeholders/Sky.PNG" id="2_o8ll3"]
+[ext_resource type="Texture2D" uid="uid://0yv48splf33e" path="res://Assets/Lobby/Placeholders/Cloud1.PNG" id="3_5viua"]
+[ext_resource type="Texture2D" uid="uid://dk3bp00bych8f" path="res://Assets/Lobby/Placeholders/Grass.PNG" id="4_4tt0f"]
+[ext_resource type="PackedScene" uid="uid://c80xd5gmsmy1u" path="res://Scenes/Player/Player.tscn" id="5_pqkuc"]
 
 [node name="Swimming" type="Node2D" unique_id=1761791514]
-script = ExtResource("1_yuxu6")
 
-[node name="bg" type="ColorRect" parent="." unique_id=422825077]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1920.0
-offset_bottom = 1080.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.06568279, 0.37848788, 0.5125717, 1)
+[node name="Sky" type="Node2D" parent="." unique_id=1645569477]
 
-[node name="Button" type="Button" parent="." unique_id=773296883]
-offset_left = 125.0
-offset_top = 288.0
-offset_right = 180.0
-offset_bottom = 319.0
-text = "Home"
+[node name="SkyBlue" type="Sprite2D" parent="Sky" unique_id=1222748147]
+position = Vector2(960, 540)
+texture = ExtResource("2_o8ll3")
 
-[node name="Label" type="Label" parent="." unique_id=1975280239]
-offset_left = 307.0
-offset_top = 198.0
-offset_right = 1107.0
-offset_bottom = 285.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_ki0tn")
-theme_override_font_sizes/font_size = 69
-text = "THIS IS THE SWIMMING MINIGAME LOL."
+[node name="Cloud1" type="Sprite2D" parent="Sky" unique_id=1540557408]
+position = Vector2(902, 167)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_5viua")
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="Cloud2" type="Sprite2D" parent="Sky" unique_id=292615934]
+position = Vector2(345, 224.00002)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_5viua")
+
+[node name="Cloud3" type="Sprite2D" parent="Sky" unique_id=1404777084]
+position = Vector2(1495, 368)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_5viua")
+
+[node name="Grass" type="Sprite2D" parent="." unique_id=1208538685]
+position = Vector2(960, 744)
+texture = ExtResource("4_4tt0f")
+
+[node name="Player" parent="." unique_id=571231792 instance=ExtResource("5_pqkuc")]
+position = Vector2(159, 740)
+player_mode = 1
+gravity = 70.0
+jump_strength = 1.7
+surface_range_y = 50.0
