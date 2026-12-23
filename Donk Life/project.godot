@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://day2yc2pjkqgu"
 [autoload]
 
 GameManager="*uid://b67og630nvjpr"
+MusicPlayer="*uid://bf7wnyepv5otd"
 
 [display]
 

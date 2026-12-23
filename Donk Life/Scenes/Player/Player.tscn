@@ -316,7 +316,8 @@ position = Vector2(-20.000004, 28)
 scale = Vector2(0.23849995, 0.19349995)
 sprite_frames = SubResource("SpriteFrames_xef34")
 autoplay = "default"
-frame_progress = 0.46648315
+frame = 2
+frame_progress = 0.42584273
 offset = Vector2(79.66458, -253.23004)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1807590844]

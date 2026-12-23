@@ -2,9 +2,250 @@
 
 [ext_resource type="Script" uid="uid://hjswwggke04k" path="res://Scenes/Levels/running.gd" id="1_h4kyv"]
 [ext_resource type="FontFile" uid="uid://isx50xagv0q4" path="res://Assets/child-hood.regular.otf" id="2_4xswc"]
+[ext_resource type="Texture2D" uid="uid://dydx3kk2gh1g5" path="res://Assets/Grass.PNG" id="2_to82j"]
+[ext_resource type="Texture2D" uid="uid://dv7n8ypwg3emp" path="res://Assets/Running/Ground.png" id="3_wy6p6"]
+[ext_resource type="Texture2D" uid="uid://dm7e0jobvm2ic" path="res://Assets/Running/Wheel back.png" id="5_0cjnx"]
+[ext_resource type="PackedScene" uid="uid://c80xd5gmsmy1u" path="res://Scenes/Player/Player.tscn" id="5_8m7g0"]
+[ext_resource type="Texture2D" uid="uid://l1bgnfkum38u" path="res://Assets/Running/Wagon_back.png" id="5_h3a3h"]
+[ext_resource type="Texture2D" uid="uid://co44gwpnrrv5u" path="res://Assets/Running/Lemmings.png" id="6_isy85"]
+[ext_resource type="Texture2D" uid="uid://dleb0adlcqc3y" path="res://Assets/Running/Barty/Head.png" id="7_farnm"]
+[ext_resource type="Texture2D" uid="uid://btj5t813kba8u" path="res://Assets/Running/Barty/Hat.png" id="8_0cjnx"]
+[ext_resource type="Texture2D" uid="uid://c68ihh7v5eeip" path="res://Assets/Running/Barty/Head_playing.png" id="8_h3a3h"]
+[ext_resource type="Texture2D" uid="uid://bxhoibbkdmged" path="res://Assets/Running/Barty/Hands.png" id="9_8m7g0"]
+[ext_resource type="Texture2D" uid="uid://ddilmocjf38bu" path="res://Assets/Running/Barty/Hands_playing.png" id="10_dn68c"]
+[ext_resource type="Texture2D" uid="uid://dwvgtdoixqsj7" path="res://Assets/Running/Barty/Body.png" id="10_isy85"]
+[ext_resource type="Texture2D" uid="uid://c5jjy7agl7xja" path="res://Assets/Running/Wagonfront.png" id="11_pp226"]
+[ext_resource type="Texture2D" uid="uid://d176ljcicgjp" path="res://Assets/Running/Wheel front.png" id="15_8m7g0"]
+[ext_resource type="Texture2D" uid="uid://bna1u0kb4g0ca" path="res://Assets/Running/Note_1.png" id="17_pp226"]
+[ext_resource type="Texture2D" uid="uid://b4drc0g5d7j1g" path="res://Assets/Running/Note_2.png" id="18_hkid2"]
+
+[sub_resource type="Animation" id="Animation_pp226"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wagon/Front wheel:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wagon/Back wheel:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wagon/Wagonfront:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1707, 716)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wagon/Wagonback:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1707, 716)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wagon/Lemmings:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1707, 716)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Wagon/Barty:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hkid2"]
+resource_name = "wheel"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wagon/Front wheel:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 6.2831855, 12.566371]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wagon/Back wheel:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 6.2831855, 12.566371]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Wagon/Wagonfront:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1707, 716), Vector2(1707, 708)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wagon/Wagonback:position")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1707, 716), Vector2(1707, 708)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Wagon/Lemmings:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.2, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1707, 716), Vector2(1707, 708)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Wagon/Barty:position")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -8)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tuomh"]
+_data = {
+&"RESET": SubResource("Animation_pp226"),
+&"wagon": SubResource("Animation_hkid2")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8m7g0"]
+size = Vector2(2060, 154)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hkid2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_farnm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_h3a3h")
+}],
+"loop": 1,
+"name": &"playing",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tuomh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_8m7g0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_dn68c")
+}],
+"loop": 1,
+"name": &"playing",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8bas1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_pp226")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8m7g0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_hkid2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Running" type="Node2D" unique_id=1761791514]
 script = ExtResource("1_h4kyv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1339563607]
+libraries/ = SubResource("AnimationLibrary_tuomh")
+autoplay = &"wagon"
 
 [node name="bg" type="ColorRect" parent="." unique_id=422825077]
 anchors_preset = 15
@@ -14,7 +255,26 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.3731558, 0.36251643, 0.22767055, 1)
+color = Color(0.3647059, 0.7921569, 0.95686275, 1)
+
+[node name="grass" type="TextureRect" parent="." unique_id=2064123955]
+offset_top = 258.0
+offset_right = 1920.0
+offset_bottom = 860.0
+texture = ExtResource("2_to82j")
+metadata/_edit_use_anchors_ = true
+
+[node name="ground" type="TextureRect" parent="." unique_id=7080750]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_wy6p6")
+metadata/_edit_use_anchors_ = true
+
+[node name="Area2D" type="StaticBody2D" parent="ground" unique_id=436942072]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ground/Area2D" unique_id=1503466899]
+position = Vector2(893, 1031)
+shape = SubResource("RectangleShape2D_8m7g0")
 
 [node name="Button" type="Button" parent="." unique_id=773296883]
 offset_left = 125.0
@@ -32,5 +292,76 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_4xswc")
 theme_override_font_sizes/font_size = 69
 text = "THIS IS THE RUNNING MINIGAME LOL."
+
+[node name="Player" parent="." unique_id=571231792 instance=ExtResource("5_8m7g0")]
+position = Vector2(288, 888)
+
+[node name="Wagon" type="Node2D" parent="." unique_id=1133109079]
+
+[node name="Back wheel" type="Sprite2D" parent="Wagon" unique_id=936461751]
+position = Vector2(1633, 844)
+texture = ExtResource("5_0cjnx")
+
+[node name="Wagonback" type="Sprite2D" parent="Wagon" unique_id=838551130]
+position = Vector2(1707, 716)
+texture = ExtResource("5_h3a3h")
+
+[node name="Lemmings" type="Sprite2D" parent="Wagon" unique_id=1503855657]
+position = Vector2(1707, 716)
+texture = ExtResource("6_isy85")
+
+[node name="Barty" type="Node2D" parent="Wagon" unique_id=735647068]
+
+[node name="Head" type="AnimatedSprite2D" parent="Wagon/Barty" unique_id=2111980676]
+position = Vector2(1521, 615)
+sprite_frames = SubResource("SpriteFrames_hkid2")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Hat" type="Sprite2D" parent="Wagon/Barty" unique_id=1857879141]
+position = Vector2(1517, 653)
+texture = ExtResource("8_0cjnx")
+
+[node name="Body" type="Sprite2D" parent="Wagon/Barty" unique_id=1430555365]
+position = Vector2(1517, 653)
+texture = ExtResource("10_isy85")
+
+[node name="Hands" type="AnimatedSprite2D" parent="Wagon/Barty" unique_id=2013748197]
+position = Vector2(1517, 653)
+sprite_frames = SubResource("SpriteFrames_tuomh")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Wagonfront" type="Sprite2D" parent="Wagon" unique_id=2117238383]
+position = Vector2(1707, 716)
+texture = ExtResource("11_pp226")
+
+[node name="Front wheel" type="Sprite2D" parent="Wagon" unique_id=2090646070]
+position = Vector2(1721, 910)
+texture = ExtResource("15_8m7g0")
+
+[node name="High note" type="AnimatedSprite2D" parent="." unique_id=1103538058]
+position = Vector2(2005.0001, 459)
+scale = Vector2(0.055, 0.055)
+sprite_frames = SubResource("SpriteFrames_8bas1")
+autoplay = "default"
+
+[node name="High note2" type="AnimatedSprite2D" parent="." unique_id=1930008224]
+position = Vector2(2005, 571)
+scale = Vector2(0.055, 0.055)
+sprite_frames = SubResource("SpriteFrames_8bas1")
+autoplay = "default"
+
+[node name="Low note" type="AnimatedSprite2D" parent="." unique_id=2079619557]
+position = Vector2(2010.0001, 677)
+scale = Vector2(0.055, 0.055)
+sprite_frames = SubResource("SpriteFrames_8m7g0")
+autoplay = "default"
+
+[node name="Low note2" type="AnimatedSprite2D" parent="." unique_id=1609919568]
+position = Vector2(2010.0001, 773)
+scale = Vector2(0.055, 0.055)
+sprite_frames = SubResource("SpriteFrames_8m7g0")
+autoplay = "default"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
