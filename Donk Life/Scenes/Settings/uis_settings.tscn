@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dsqex3salhuri" path="res://Scenes/Settings/uis_settings.gd" id="1_fke3n"]
 
 [node name="uis_settings" type="CanvasLayer" unique_id=1606820884]
+visible = false
 script = ExtResource("1_fke3n")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=614951094]
