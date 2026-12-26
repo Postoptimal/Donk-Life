@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cc2a55ehor4g6"
+path="res://.godot/imported/Bardtholodonk panflute-Mid2+.wav-99e77f0ec7061963b3798cdced3cf8d9.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Running/Bardtholodonk panflute-Mid2+.wav"
+dest_files=["res://.godot/imported/Bardtholodonk panflute-Mid2+.wav-99e77f0ec7061963b3798cdced3cf8d9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

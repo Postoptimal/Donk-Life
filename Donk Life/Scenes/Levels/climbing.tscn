@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://m7l6qsrj8k41"]
 
-[ext_resource type="Script" uid="uid://hjswwggke04k" path="res://Scenes/Levels/running.gd" id="1_6uh5e"]
+[ext_resource type="Script" uid="uid://bn002kaa88ynb" path="res://Scenes/Levels/climbing.gd" id="1_6uh5e"]
 [ext_resource type="FontFile" uid="uid://isx50xagv0q4" path="res://Assets/child-hood.regular.otf" id="2_3kprs"]
 
 [node name="Climbing" type="Node2D" unique_id=1761791514]
