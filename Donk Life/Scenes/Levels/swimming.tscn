@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://d2a3np5pxolqs"]
 
+[ext_resource type="Script" uid="uid://t1gabrtqxpbu" path="res://Scenes/Levels/swimming.gd" id="1_o8ll3"]
 [ext_resource type="Texture2D" uid="uid://c0f18ht23bhi4" path="res://Assets/Lobby/Placeholders/Sky.PNG" id="2_o8ll3"]
 [ext_resource type="Texture2D" uid="uid://0yv48splf33e" path="res://Assets/Lobby/Placeholders/Cloud1.PNG" id="3_5viua"]
 [ext_resource type="Texture2D" uid="uid://dk3bp00bych8f" path="res://Assets/Lobby/Placeholders/Grass.PNG" id="4_4tt0f"]
 [ext_resource type="PackedScene" uid="uid://c80xd5gmsmy1u" path="res://Scenes/Player/Player.tscn" id="5_pqkuc"]
 
 [node name="Swimming" type="Node2D" unique_id=1761791514]
+script = ExtResource("1_o8ll3")
 
 [node name="Sky" type="Node2D" parent="." unique_id=1645569477]
 
@@ -36,5 +38,4 @@ texture = ExtResource("4_4tt0f")
 position = Vector2(159, 740)
 player_mode = 1
 gravity = 70.0
-jump_strength = 1.7
 surface_range_y = 50.0
