@@ -22,7 +22,7 @@ shader_parameter/colors_count = 4
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yk1l4"]
 shader = ExtResource("2_fk5o5")
 shader_parameter/outline_color = Color(0.05490196, 0.19215687, 0.27058825, 1)
-shader_parameter/thickness = 10.000000149012
+shader_parameter/thickness = 5.000000074506
 shader_parameter/sample_count = 16
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_r3plo"]
@@ -71,6 +71,38 @@ animations = [{
 "name": &"default",
 "speed": 12.0
 }]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0u84n"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i5acl"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_epg6k"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0u84n"]
+xfade_time = 0.1
+switch_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i5acl"]
+switch_mode = 1
+advance_expression = "is_on_floor == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6tu5v"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_esmjy"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_i5acl"]
+states/RESET/node = SubResource("AnimationNodeAnimation_0u84n")
+states/RESET/position = Vector2(172, 170)
+states/Start/position = Vector2(205, 92)
+states/jump/node = SubResource("AnimationNodeAnimation_i5acl")
+states/jump/position = Vector2(339, 100)
+states/run/node = SubResource("AnimationNodeAnimation_epg6k")
+states/run/position = Vector2(737, 108)
+transitions = ["jump", "run", SubResource("AnimationNodeStateMachineTransition_0u84n"), "run", "jump", SubResource("AnimationNodeStateMachineTransition_i5acl"), "run", "End", SubResource("AnimationNodeStateMachineTransition_6tu5v"), "Start", "jump", SubResource("AnimationNodeStateMachineTransition_esmjy")]
 
 [sub_resource type="Animation" id="Animation_fk5o5"]
 length = 0.001
@@ -146,6 +178,42 @@ tracks/5/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite/CanvasGroup/LeftLeg:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-31.000008, 28.000008)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprite/CanvasGroup/Body:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Sprite/CanvasGroup/RightLeg:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(12, 26)]
+}
 
 [sub_resource type="Animation" id="Animation_t26db"]
 resource_name = "idle"
@@ -188,6 +256,105 @@ tracks/2/keys = {
 "values": [0.0, 0.0, 0.19198622, -0.67718774, 0.53232545, -0.51138145, 0.0, 0.0]
 }
 
+[sub_resource type="Animation" id="Animation_i5acl"]
+resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite/CanvasGroup/Body:position")
+tracks/0/interp = 5
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 2.9999995), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite/CanvasGroup/RightLeg:rotation")
+tracks/1/interp = 5
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.4712389, 0.1308997, -0.98611104, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite/CanvasGroup/LeftLeg:rotation")
+tracks/2/interp = 5
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.29670596, 0.10471976, -0.4712389, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite/CanvasGroup/LeftLeg:position")
+tracks/3/interp = 5
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.25, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-20.000004, 39.000004), Vector2(-39.999996, 18.000004), Vector2(-31.000008, 28.000008)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite/CanvasGroup/Body:rotation")
+tracks/4/interp = 5
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.25, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.40491638, 0.29670596, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite/CanvasGroup/RightLeg:position")
+tracks/5/interp = 5
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.25, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(18.000002, 19), Vector2(3.999999, 27.999996), Vector2(12, 26)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite/CanvasGroup/Body/Tail:rotation")
+tracks/6/interp = 5
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.89, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -1.4398966328953218, 0.77143556, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprite/CanvasGroup/Body/Head:rotation")
+tracks/7/interp = 5
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.24000001, 1, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.55850536, -0.3787364476827693, 0.012217305, -0.008726646]
+}
+
 [sub_resource type="Animation" id="Animation_825xp"]
 resource_name = "run"
 loop_mode = 1
@@ -198,7 +365,7 @@ tracks/0/path = NodePath("Sprite/CanvasGroup/Body:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.34, 0.97),
+"times": PackedFloat32Array(0.13333334, 0.7633334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0, 2)]
@@ -213,7 +380,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.4, 0.9),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [-0.6981317, 0.6981317]
+"values": [0.6981317007977318, -0.6981317007977318]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -225,7 +392,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0.13333334, 0.6333333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [-0.6981317, 0.6981317]
+"values": [0.6981317007977318, -0.6981317007977318]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -256,13 +423,14 @@ tracks/4/keys = {
 _data = {
 &"RESET": SubResource("Animation_fk5o5"),
 &"idle": SubResource("Animation_t26db"),
+&"jump": SubResource("Animation_i5acl"),
 &"run": SubResource("Animation_825xp")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t2dwb"]
 radius = 43.0
 
-[node name="Player" type="CharacterBody2D" unique_id=571231792]
+[node name="Player" type="CharacterBody2D" unique_id=571231792 groups=["player"]]
 script = ExtResource("1_jmcll")
 
 [node name="Sprite" type="Node2D" parent="." unique_id=948178972]
@@ -303,7 +471,7 @@ offset = Vector2(-32.9, -190.015)
 
 [node name="LeftLeg" type="Sprite2D" parent="Sprite/CanvasGroup" unique_id=717920678]
 use_parent_material = true
-position = Vector2(-31, 27)
+position = Vector2(-31.000008, 28.000008)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("4_fk5o5")
 offset = Vector2(150.1364, -193.81833)
@@ -316,13 +484,26 @@ position = Vector2(-20.000004, 28)
 scale = Vector2(0.23849995, 0.19349995)
 sprite_frames = SubResource("SpriteFrames_xef34")
 autoplay = "default"
-frame_progress = 0.46648315
+frame = 2
+frame_progress = 0.42584273
 offset = Vector2(79.66458, -253.23004)
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2102997857]
+tree_root = SubResource("AnimationNodeStateMachine_i5acl")
+anim_player = NodePath("../AnimationPlayer")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1807590844]
 libraries/ = SubResource("AnimationLibrary_fk5o5")
-autoplay = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1394246740]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=738689279]
 shape = SubResource("CircleShape2D_t2dwb")
 debug_color = Color(0.8768931, 0.3260766, 0.278143, 0.41960785)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1126870941]
+collision_mask = 2
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Hitbox" unique_id=1923683358]
+shape = SubResource("CircleShape2D_t2dwb")
+debug_color = Color(0.8768931, 0.3260766, 0.278143, 0.41960785)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
