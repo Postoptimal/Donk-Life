@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bg4rxsaoxbt6b"
+path="res://.godot/imported/Bardtholodonk panflute-High1.wav-f331e67f8a25c426e4109b38154848c2.sample"
+
+[deps]
+
+source_file="res://Assets/Music/Running/Bardtholodonk panflute-High1.wav"
+dest_files=["res://.godot/imported/Bardtholodonk panflute-High1.wav-f331e67f8a25c426e4109b38154848c2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

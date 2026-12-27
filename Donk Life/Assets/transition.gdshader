@@ -101,17 +101,17 @@ vec2 get_edges(float center, float width) {
 }
 
 float get_local_progress(vec2 grid) {
-    vec2 cell = floor(grid);
+	vec2 cell = floor(grid);
 	// Easier to control bias values
 	vec2 pretty_bias = progress_bias / 10.0;
-    float offset = dot(cell, pretty_bias);
-    return progress - offset;
+	float offset = dot(cell, pretty_bias);
+	return progress - offset;
 }
 
 vec2 apply_mirror(vec2 uv, bool mirror_x, bool mirror_y) {
-    vec2 mirrored = 0.5 - abs(uv - 0.5);
-    vec2 toggle = vec2(float(mirror_x), float(mirror_y));
-    return mix(uv, mirrored, toggle);
+	vec2 mirrored = 0.5 - abs(uv - 0.5);
+	vec2 toggle = vec2(float(mirror_x), float(mirror_y));
+	return mix(uv, mirrored, toggle);
 }
 
 void vertex() {
@@ -147,8 +147,8 @@ void fragment() {
 		transition_progress = texture(mask_texture, mask_zoom_uv_01).r;
 
 	} else if(transition_type == 2) {
-    	float radius = length(uv);
-	    float angle = atan(uv.y, uv.x);
+		float radius = length(uv);
+		float angle = atan(uv.y, uv.x);
 		float sector_angle = 2.0 * PI / float(edges);
 		float half_sector = sector_angle / 2.0;
 		// Define polygon sectors using the power of trigonometry

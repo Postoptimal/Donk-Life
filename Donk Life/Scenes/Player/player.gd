@@ -5,21 +5,25 @@ class_name Player extends CharacterBody2D
 @onready var player_label: Label = $"../PlayerLabel" # also temporary
 
 
+@onready var player_animation: AnimationPlayer = $AnimationPlayer
+@onready var animation_tree: AnimationTree = $AnimationTree
+var state_machine
+
 # Mode selection
 enum PlayerMode {RACING, SWIMMING, RUNNING, CLIMBING}
 @export var player_mode: PlayerMode
 
 # Variables
-@export var GRAVITY: float = 1 ## Acceleration due to gravity, scaled to x100 px/s^2
+
+@export var run_gravity: float = 2000
+@export var swim_gravity : float = 2000
+var run_state : int = RunState.RUN
 @export var init_global_pos: Vector2 = Vector2(160, 750)
 var acceleration: Vector2 = Vector2.ZERO ## Results in changes in velocity (this is changed in script depending on the situation)
-
 
 # RACING Mode
 @export_group("Racing")
 @export var smth_cool: String = "=]" # placeholder lmao
-
-
 
 # SWIMMING Mode
 @export_group("Swimming")
@@ -89,20 +93,51 @@ func swim_dive() -> void:
 ## Calculate acceleration for each swim state (and set velocity to zero after cooldown finishes)
 func swim_forces() -> void:
 	match swim_state:
-		SwimState.SKY: acceleration.y = GRAVITY
-		SwimState.UNDERWATER: acceleration.y = -1 * BUOYANCY_RATIO * GRAVITY
+		SwimState.SKY: acceleration.y = swim_gravity
+		SwimState.UNDERWATER: acceleration.y = -1 * BUOYANCY_RATIO * swim_gravity
 		SwimState.SURFACE:
 			if swim_cooldown_timer <= 0:
 				velocity.y = 0
 				global_position.y = surface_y
 			acceleration.y = 0
 
-# RUNNING Mode
+# RUNNING Mode -------------------------------------------------------------------------------------
 @export_group("Running")
-@export var run_speed: float = 10
+@export var run_speed: float = 300
+@export var run_jump_strength: float = 1250
+enum RunState {RUN, JUMP}
+
+func run_controls(delta:float):
+	update_run_state()
+	run_horizontal_movement(delta)
+	run_jump()
+	
+## Updates whether player is running, or in the air.
+func update_run_state():
+	if not is_on_floor():
+		run_state = RunState.JUMP
+		if player_animation.current_animation != "jump":
+			state_machine.travel("jump")
+	else:
+		run_state = RunState.RUN
+		if player_animation.current_animation != "run":
+			state_machine.travel("run")
 
 
+## Swims left/right based on inputs.
+func run_horizontal_movement(delta:float) ->void:
+	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	velocity.x = input_dir.x * run_speed
 
+## Jump when the right button is pressed and the player is on the surface
+func run_jump() -> void:
+	var input_jump: float = Input.is_action_just_pressed("jump")
+	
+	# Jump only if on surface
+	if input_jump and run_state == RunState.RUN:
+		velocity.y = -1 * run_jump_strength
+		
+	
 # CLIMBING Mode
 @export_group("Climbing")
 @export var climb_speed: float = 10
@@ -110,7 +145,22 @@ func swim_forces() -> void:
 
 
 # MAIN
+
+func update_player_mode(mode:String):
+	if mode == "racing":
+		player_mode = PlayerMode.RACING
+	elif mode == "swimming":
+		player_mode = PlayerMode.SWIMMING
+	elif mode == "running":
+		player_mode = PlayerMode.RUNNING
+	elif mode == "climbing":
+		player_mode = PlayerMode.CLIMBING
+	else:
+		push_error("No player mode found: "+ mode)
+
 func _ready() -> void:
+	SignalBus.player_movement_state.connect(update_player_mode)
+	state_machine = animation_tree["parameters/playback"]
 	global_position = init_global_pos
 	swim_cooldown_timer = 0
 
@@ -121,8 +171,12 @@ func _physics_process(delta: float) -> void:
 	match player_mode:
 		PlayerMode.RACING: pass
 		PlayerMode.SWIMMING: swim_controls()
-		PlayerMode.RUNNING: pass
-		PlayerMode.CLIMBING: pass
-	
-	velocity += acceleration * delta
+		PlayerMode.RUNNING: run_controls(delta)
+	if not is_on_floor():
+		velocity += Vector2.DOWN * run_gravity * delta
 	move_and_slide()
+
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("note"):
+		SignalBus.minigame_lost.emit()

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://brxjmc7owmmp5"
+path="res://.godot/imported/Donke round ass life question mark.mp3-fa1567fa49e00d304aea4ac252d9fb4d.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/Donke round ass life question mark.mp3"
+dest_files=["res://.godot/imported/Donke round ass life question mark.mp3-fa1567fa49e00d304aea4ac252d9fb4d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
