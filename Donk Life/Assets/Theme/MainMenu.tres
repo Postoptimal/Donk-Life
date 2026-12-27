@@ -1,6 +1,13 @@
 [gd_resource type="Theme" format=3 uid="uid://c53b5uj4tkxu7"]
 
 [ext_resource type="FontFile" uid="uid://ch3nnpi1tnfcq" path="res://Assets/Fonts/DarumadropOne-Regular.ttf" id="1_unw7y"]
+[ext_resource type="Texture2D" uid="uid://ewrtmj3f5o6p" path="res://Assets/UI/Checked_CheckBox.svg" id="2_56uwf"]
+[ext_resource type="Texture2D" uid="uid://cr1psm2ufgrbk" path="res://Assets/UI/Unchecked_CheckBox.svg" id="3_lw1sb"]
+[ext_resource type="Texture2D" uid="uid://crky8mhgcml31" path="res://Assets/UI/Donke_Head.svg" id="4_lw1sb"]
+[ext_resource type="Texture2D" uid="uid://bg63ahp1oglaf" path="res://Assets/UI/Unfilled_HSlider.svg" id="4_x6ix1"]
+[ext_resource type="Texture2D" uid="uid://dfdlcowftkowc" path="res://Assets/UI/SettingsPanelContainer.svg" id="6_x6ix1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_onq4k"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_unw7y"]
 
@@ -12,22 +19,78 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lw1sb"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8g5x"]
+bg_color = Color(0, 0.6313726, 0.58431375, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khm8v"]
+bg_color = Color(0, 0.6313726, 0.58431375, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mn316"]
+texture = ExtResource("4_x6ix1")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_x6ix1"]
+texture = ExtResource("6_x6ix1")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
 [resource]
 default_font = ExtResource("1_unw7y")
 default_font_size = 32
 /colors/Text_Colour = Color(0.43529412, 0.92941177, 0.70980394, 1)
 Button/colors/font_color = Color(0.43529412, 0.92941177, 0.70980394, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
 Button/colors/font_hover_color = Color(0.015686275, 0.8039216, 0.9764706, 1)
+Button/colors/font_hover_pressed_color = Color(0.43529412, 0.92941177, 0.70980394, 1)
 Button/colors/font_pressed_color = Color(0.0035806391, 0.669412, 0.81520396, 1)
 Button/font_sizes/font_size = 32
 Button/fonts/font = ExtResource("1_unw7y")
+Button/styles/disabled = SubResource("StyleBoxEmpty_onq4k")
 Button/styles/focus = SubResource("StyleBoxEmpty_unw7y")
 Button/styles/hover = SubResource("StyleBoxEmpty_h1ksg")
 Button/styles/hover_pressed = SubResource("StyleBoxEmpty_43ks6")
 Button/styles/normal = SubResource("StyleBoxEmpty_56uwf")
 Button/styles/pressed = SubResource("StyleBoxEmpty_lw1sb")
+CheckBox/colors/font_pressed_color = Color(0.0035806391, 0.669412, 0.81520396, 1)
 CheckBox/font_sizes/font_size = 32
 CheckBox/fonts/font = ExtResource("1_unw7y")
+CheckBox/icons/checked = ExtResource("2_56uwf")
+CheckBox/icons/unchecked = ExtResource("3_lw1sb")
+HSlider/constants/grabber_offset = -7
+HSlider/icons/grabber = ExtResource("4_lw1sb")
+HSlider/icons/grabber_disabled = ExtResource("4_lw1sb")
+HSlider/icons/grabber_highlight = ExtResource("4_lw1sb")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_r8g5x")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_khm8v")
+HSlider/styles/slider = SubResource("StyleBoxTexture_mn316")
 Label/colors/font_color = Color(0.43529412, 0.92941177, 0.70980394, 1)
 Label/font_sizes/font_size = 32
 Label/fonts/font = ExtResource("1_unw7y")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_x6ix1")

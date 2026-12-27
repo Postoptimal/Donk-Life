@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dsqex3salhuri" path="res://Scenes/Settings/uis_settings.gd" id="1_fke3n"]
 [ext_resource type="FontFile" uid="uid://ch3nnpi1tnfcq" path="res://Assets/Fonts/DarumadropOne-Regular.ttf" id="2_5isd2"]
+[ext_resource type="Theme" uid="uid://c53b5uj4tkxu7" path="res://Assets/Theme/MainMenu.tres" id="2_6u3hm"]
 
 [node name="uis_settings" type="CanvasLayer" unique_id=1606820884]
 script = ExtResource("1_fke3n")
@@ -22,6 +23,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 2
 size_flags_horizontal = 17
 size_flags_vertical = 17
+theme = ExtResource("2_6u3hm")
 metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="VBoxContainer" parent="SettingsContainer/PanelContainer" unique_id=1153457356]
@@ -29,6 +31,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="SettingsContainer/PanelContainer/Panel" unique_id=2080352374]
 layout_mode = 2
+theme = ExtResource("2_6u3hm")
 theme_override_fonts/font = ExtResource("2_5isd2")
 theme_override_font_sizes/font_size = 56
 text = "SETTINGS"
