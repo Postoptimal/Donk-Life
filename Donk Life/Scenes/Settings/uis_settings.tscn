@@ -1,27 +1,78 @@
 [gd_scene format=3 uid="uid://mw8ejjkh1jvy"]
 
 [ext_resource type="Script" uid="uid://dsqex3salhuri" path="res://Scenes/Settings/uis_settings.gd" id="1_fke3n"]
+[ext_resource type="FontFile" uid="uid://ch3nnpi1tnfcq" path="res://Assets/Fonts/DarumadropOne-Regular.ttf" id="2_5isd2"]
 
 [node name="uis_settings" type="CanvasLayer" unique_id=1606820884]
-visible = false
 script = ExtResource("1_fke3n")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=614951094]
-custom_minimum_size = Vector2(0, 300)
-anchors_preset = 12
-anchor_top = 1.0
+[node name="SettingsContainer" type="MarginContainer" parent="." unique_id=41613344]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 0
-color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
+grow_vertical = 2
+theme_override_constants/margin_left = 400
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 400
+theme_override_constants/margin_bottom = 200
+metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="." unique_id=2022733827]
-offset_left = 50.0
-offset_top = 510.0
-offset_right = 1870.0
-offset_bottom = 569.0
-theme_override_font_sizes/font_size = 43
-text = "Here is the settings"
+[node name="PanelContainer" type="PanelContainer" parent="SettingsContainer" unique_id=695877562]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="VBoxContainer" parent="SettingsContainer/PanelContainer" unique_id=1153457356]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsContainer/PanelContainer/Panel" unique_id=2080352374]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5isd2")
+theme_override_font_sizes/font_size = 56
+text = "SETTINGS"
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsContainer/PanelContainer/Panel" unique_id=176202920]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsContainer/PanelContainer/Panel/MarginContainer" unique_id=767021093]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="FullScreen" type="HBoxContainer" parent="SettingsContainer/PanelContainer/Panel/MarginContainer/VBoxContainer" unique_id=584941124]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="SettingsContainer/PanelContainer/Panel/MarginContainer/VBoxContainer/FullScreen" unique_id=1539037519]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_5isd2")
+theme_override_font_sizes/font_size = 24
+text = "FULLSCREEN"
+
+[node name="Music" type="HBoxContainer" parent="SettingsContainer/PanelContainer/Panel/MarginContainer/VBoxContainer" unique_id=172657049]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="SettingsContainer/PanelContainer/Panel/MarginContainer/VBoxContainer/Music" unique_id=786254420]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5isd2")
+theme_override_font_sizes/font_size = 27
+text = "Music"
+
+[node name="SFX" type="HBoxContainer" parent="SettingsContainer/PanelContainer/Panel/MarginContainer/VBoxContainer" unique_id=126679126]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsContainer/PanelContainer/Panel/MarginContainer/VBoxContainer" unique_id=1847989193]
+layout_mode = 2
+size_flags_vertical = 3
