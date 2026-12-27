@@ -19,7 +19,9 @@ extends Node2D
 # 2. Make obstacles move to the left at a specific speed - perhaps variable speed?
 # 3. Delete obstacles in end zone
 func obstacle_remove(body: Node2D) -> void:
-	if body is Player: print("oops!")
+	if body is Player:
+		print("oops!")
+		return
 	body.queue_free()
 	print("pop!")
 	# Create new obstacle after random amount of time (within a range)
