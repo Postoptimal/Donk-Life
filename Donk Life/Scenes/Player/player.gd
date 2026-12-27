@@ -15,8 +15,8 @@ enum PlayerMode {RACING, SWIMMING, RUNNING, CLIMBING}
 
 # Variables
 
-@export var gravity: float = 2000
-var swim_state: int = SwimState.SURFACE
+@export var run_gravity: float = 2000
+@export var swim_gravity : float = 2000
 var run_state : int = RunState.RUN
 @export var init_global_pos: Vector2 = Vector2(160, 750)
 var acceleration: Vector2 = Vector2.ZERO ## Results in changes in velocity (this is changed in script depending on the situation)
@@ -93,8 +93,8 @@ func swim_dive() -> void:
 ## Calculate acceleration for each swim state (and set velocity to zero after cooldown finishes)
 func swim_forces() -> void:
 	match swim_state:
-		SwimState.SKY: acceleration.y = GRAVITY
-		SwimState.UNDERWATER: acceleration.y = -1 * BUOYANCY_RATIO * GRAVITY
+		SwimState.SKY: acceleration.y = swim_gravity
+		SwimState.UNDERWATER: acceleration.y = -1 * BUOYANCY_RATIO * swim_gravity
 		SwimState.SURFACE:
 			if swim_cooldown_timer <= 0:
 				velocity.y = 0
@@ -173,7 +173,7 @@ func _physics_process(delta: float) -> void:
 		PlayerMode.SWIMMING: swim_controls()
 		PlayerMode.RUNNING: run_controls(delta)
 	if not is_on_floor():
-		velocity += Vector2.DOWN * gravity * delta
+		velocity += Vector2.DOWN * run_gravity * delta
 	move_and_slide()
 
 
