@@ -12,6 +12,7 @@ var skill_climb: int
 var skill_run:   int
 var skill_swim:  int
 var racism:      int
+var active_control: bool = false
 
 # Scene Swapping
 var target_scene: String
