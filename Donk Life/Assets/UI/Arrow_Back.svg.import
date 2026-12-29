@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/Arrow_Back.svg-228f429db234c8f6d328291bfce148
 
 [params]
 
-base_scale=1.0
+base_scale=1.2999999999999998
 saturation=1.0
 color_map={}
 fix_alpha_border=false

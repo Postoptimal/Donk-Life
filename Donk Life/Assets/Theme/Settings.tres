@@ -63,7 +63,7 @@ texture_margin_bottom = 5.0
 
 [resource]
 default_font = ExtResource("1_unw7y")
-default_font_size = 32
+default_font_size = 36
 /colors/Text_Colour = Color(0.43529412, 0.92941177, 0.70980394, 1)
 Button/colors/font_color = Color(0.43529412, 0.92941177, 0.70980394, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
@@ -91,6 +91,6 @@ HSlider/styles/grabber_area = SubResource("StyleBoxFlat_r8g5x")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_khm8v")
 HSlider/styles/slider = SubResource("StyleBoxTexture_mn316")
 Label/colors/font_color = Color(0.43529412, 0.92941177, 0.70980394, 1)
-Label/font_sizes/font_size = 32
+Label/font_sizes/font_size = 36
 Label/fonts/font = ExtResource("1_unw7y")
 PanelContainer/styles/panel = SubResource("StyleBoxTexture_x6ix1")
