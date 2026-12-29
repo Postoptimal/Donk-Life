@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dmbyhi5yfjk1w"
+path="res://.godot/imported/Justice - Flower In A Hurricane (ft Tame Impala, SZA, King Gizzard & the Lizard Wizard) [from GTAVI].ogg-e19f06270b1fb826caf696f8f638383a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Assets/Music/Running/Justice - Flower In A Hurricane (ft Tame Impala, SZA, King Gizzard & the Lizard Wizard) [from GTAVI].ogg"
+dest_files=["res://.godot/imported/Justice - Flower In A Hurricane (ft Tame Impala, SZA, King Gizzard & the Lizard Wizard) [from GTAVI].ogg-e19f06270b1fb826caf696f8f638383a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
