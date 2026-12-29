@@ -147,7 +147,6 @@ func run_jump() -> void:
 
 
 # MAIN
-
 func update_player_mode(mode:String):
 	if mode == "racing":
 		player_mode = PlayerMode.RACING
@@ -182,3 +181,6 @@ func _physics_process(delta: float) -> void:
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("note"):
 		SignalBus.minigame_lost.emit()
+	if body.is_in_group("coin"):
+		SignalBus.coin_collected.emit()
+		body.queue_free()

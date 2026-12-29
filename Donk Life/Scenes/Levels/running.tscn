@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://btj5t813kba8u" path="res://Assets/Running/Barty/Hat.png" id="8_0cjnx"]
 [ext_resource type="Texture2D" uid="uid://c68ihh7v5eeip" path="res://Assets/Running/Barty/Head_playing.png" id="8_h3a3h"]
 [ext_resource type="Texture2D" uid="uid://bxhoibbkdmged" path="res://Assets/Running/Barty/Hands.png" id="9_8m7g0"]
+[ext_resource type="PackedScene" uid="uid://bmw55m4wa8gig" path="res://Scenes/Levels/coin.tscn" id="10_as7s2"]
 [ext_resource type="Texture2D" uid="uid://ddilmocjf38bu" path="res://Assets/Running/Barty/Hands_playing.png" id="10_dn68c"]
 [ext_resource type="Texture2D" uid="uid://dwvgtdoixqsj7" path="res://Assets/Running/Barty/Body.png" id="10_isy85"]
 [ext_resource type="Texture2D" uid="uid://c5jjy7agl7xja" path="res://Assets/Running/Wagonfront.png" id="11_pp226"]
@@ -160,6 +161,18 @@ tracks/10/path = NodePath("Player:rotation")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Background:volume_db")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -373,6 +386,18 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.03333334)
 }
 tracks/1/use_blend = true
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Background:volume_db")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-10.0]
+}
 
 [sub_resource type="Animation" id="Animation_hkid2"]
 resource_name = "wheel"
@@ -476,7 +501,10 @@ _data = {
 size = Vector2(2060, 172)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0vbus"]
-size = Vector2(473, 1110)
+size = Vector2(433, 1110)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_as7s2"]
+points = PackedVector2Array(-26.5, -179.5, -107.5, 10.5, -19.5, 12.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i5acl"]
 size = Vector2(50.5, 1110)
@@ -563,12 +591,12 @@ bus = &"Music"
 [node name="Note Sound" type="AudioStreamPlayer" parent="." unique_id=2041379004]
 stream = ExtResource("3_hkid2")
 volume_db = 10.0
-max_polyphony = 3
+max_polyphony = 5
 bus = &"SFX"
 
 [node name="Death Sound" type="AudioStreamPlayer" parent="." unique_id=870608050]
 stream = SubResource("AudioStreamRandomizer_8bas1")
-volume_db = 10.0
+volume_db = 5.0
 max_polyphony = 3
 bus = &"SFX"
 
@@ -615,32 +643,34 @@ texture = ExtResource("3_wy6p6")
 metadata/_edit_use_anchors_ = true
 
 [node name="ground hitbox" type="StaticBody2D" parent="." unique_id=436942072]
-collision_layer = 3
 
 [node name="floor" type="CollisionShape2D" parent="ground hitbox" unique_id=1503466899]
 position = Vector2(893, 1022)
 shape = SubResource("RectangleShape2D_8m7g0")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="ground hitbox" unique_id=1151851113]
-position = Vector2(1686.5, 553)
+position = Vector2(1706.5, 553)
 shape = SubResource("RectangleShape2D_0vbus")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="ground hitbox" unique_id=352134627]
+position = Vector2(1516.5, 924.5)
+shape = SubResource("ConvexPolygonShape2D_as7s2")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="ground hitbox" unique_id=24238085]
 position = Vector2(-69, 529)
 shape = SubResource("RectangleShape2D_i5acl")
 
 [node name="notes killbox" type="Area2D" parent="." unique_id=1780577409]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 12
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="notes killbox" unique_id=1309059918]
 position = Vector2(-41, 531)
 shape = SubResource("RectangleShape2D_7uyxm")
 debug_color = Color(0.91312116, 0.27376494, 0.27984765, 0.41960785)
 
-[node name="Player" parent="." unique_id=571231792 instance=ExtResource("5_8m7g0")]
-z_index = 5
-position = Vector2(285, 893)
+[node name="Coin" parent="." unique_id=1195471822 instance=ExtResource("10_as7s2")]
+position = Vector2(2000, 888)
 
 [node name="Wagon" type="Node2D" parent="." unique_id=1133109079]
 z_index = 5
@@ -688,12 +718,16 @@ texture = ExtResource("11_pp226")
 position = Vector2(1721, 910)
 texture = ExtResource("15_8m7g0")
 
+[node name="Player" parent="." unique_id=571231792 instance=ExtResource("5_8m7g0")]
+z_index = 5
+position = Vector2(285, 893)
+collision_layer = 2
+
 [node name="Note" type="CharacterBody2D" parent="." unique_id=2043539840 groups=["note"]]
 z_index = 5
 position = Vector2(2005.0001, 459)
 scale = Vector2(0.055, 0.055)
-collision_layer = 2
-collision_mask = 2
+collision_layer = 4
 script = ExtResource("19_0vbus")
 
 [node name="Sprites" type="AnimatedSprite2D" parent="Note" unique_id=526031195]
@@ -703,18 +737,6 @@ animation = &"mid"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Note" unique_id=563892622]
 shape = SubResource("CircleShape2D_0vbus")
-
-[node name="Points Label" type="Label" parent="." unique_id=283087118]
-offset_left = 14.0
-offset_top = 7.0
-offset_right = 277.0
-offset_bottom = 134.0
-theme_override_font_sizes/font_size = 52
-text = "POINTS"
-horizontal_alignment = 1
-vertical_alignment = 1
-resize_font_to_fit = true
-maximum_font_size = 495
 
 [connection signal="animation_finished" from="TrackAP" to="." method="_on_track_ap_animation_finished"]
 [connection signal="body_entered" from="notes killbox" to="." method="_on_notes_killbox_body_entered"]

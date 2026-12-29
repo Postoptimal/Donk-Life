@@ -7,34 +7,49 @@
 follow_viewport_enabled = true
 script = ExtResource("1_cnsdi")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=202301000]
+[node name="Points Label" type="Label" parent="." unique_id=2117310851]
+offset_left = 14.0
+offset_top = 7.0
+offset_right = 277.0
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 52
+text = "POINTS"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 495
+
+[node name="InstructionsContainer" type="VBoxContainer" parent="." unique_id=202301000]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -440.0
-offset_top = -326.0
+offset_top = -430.0
 offset_right = 440.0
-offset_bottom = 401.0
+offset_bottom = 505.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 18
+alignment = 1
 
-[node name="Main" type="PanelContainer" parent="VBoxContainer" unique_id=134145174]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Main" unique_id=1547292383]
+[node name="Main" type="PanelContainer" parent="InstructionsContainer" unique_id=134145174]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="VBoxContainer/Main/VBoxContainer" unique_id=1806415585]
+[node name="VBoxContainer" type="VBoxContainer" parent="InstructionsContainer/Main" unique_id=1547292383]
+layout_mode = 2
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="Title" type="Label" parent="InstructionsContainer/Main/VBoxContainer" unique_id=1806415585]
 layout_mode = 2
 theme_override_font_sizes/font_size = 62
 text = "MINIGAME TITLE"
 horizontal_alignment = 1
 
-[node name="Instructions" type="Label" parent="VBoxContainer/Main/VBoxContainer" unique_id=1949259541]
+[node name="Instructions" type="Label" parent="InstructionsContainer/Main/VBoxContainer" unique_id=1949259541]
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 53
@@ -43,38 +58,79 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="HBoxStart" type="HBoxContainer" parent="VBoxContainer" unique_id=1290127273]
+[node name="StatisticsContainer" type="VBoxContainer" parent="InstructionsContainer/Main/VBoxContainer" unique_id=1369604759]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = -22
+alignment = 2
+
+[node name="Coins" type="HBoxContainer" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer" unique_id=727576238]
+layout_mode = 2
+alignment = 1
+
+[node name="Coins Earned" type="Label" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Coins" unique_id=2070319410]
+layout_mode = 2
+theme_override_font_sizes/font_size = 62
+text = "Coins earned: "
+horizontal_alignment = 1
+
+[node name="Coins Amount" type="Label" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Coins" unique_id=1001088229]
+layout_mode = 2
+theme_override_font_sizes/font_size = 62
+text = "6767"
+horizontal_alignment = 1
+
+[node name="Points" type="HBoxContainer" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer" unique_id=1111568257]
+layout_mode = 2
+alignment = 1
+
+[node name="Points Earned" type="Label" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Points" unique_id=1735794164]
+layout_mode = 2
+theme_override_font_sizes/font_size = 62
+text = "Points earned: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Points Amount" type="Label" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Points" unique_id=1126208483]
+layout_mode = 2
+theme_override_font_sizes/font_size = 62
+text = "676767676767"
+horizontal_alignment = 1
+
+[node name="HBoxStart" type="HBoxContainer" parent="InstructionsContainer" unique_id=1290127273]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 82
 alignment = 1
 
-[node name="Start" type="Button" parent="VBoxContainer/HBoxStart" unique_id=682414172]
+[node name="Start" type="Button" parent="InstructionsContainer/HBoxStart" unique_id=682414172]
 layout_mode = 2
 theme = ExtResource("1_qa4h0")
 text = "Start"
 
-[node name="Lobby" type="Button" parent="VBoxContainer/HBoxStart" unique_id=1312837783]
+[node name="Lobby" type="Button" parent="InstructionsContainer/HBoxStart" unique_id=1312837783]
 layout_mode = 2
 theme = ExtResource("1_qa4h0")
 text = "Back to Hub"
 
-[node name="HBoxLost" type="HBoxContainer" parent="VBoxContainer" unique_id=79933909]
+[node name="HBoxLost" type="HBoxContainer" parent="InstructionsContainer" unique_id=79933909]
+unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 82
 alignment = 1
 
-[node name="Restart" type="Button" parent="VBoxContainer/HBoxLost" unique_id=203793771]
+[node name="Restart" type="Button" parent="InstructionsContainer/HBoxLost" unique_id=203793771]
 layout_mode = 2
 theme = ExtResource("1_qa4h0")
 text = "Restart"
 
-[node name="Lobby" type="Button" parent="VBoxContainer/HBoxLost" unique_id=1360857886]
+[node name="Lobby" type="Button" parent="InstructionsContainer/HBoxLost" unique_id=1360857886]
 layout_mode = 2
 theme = ExtResource("1_qa4h0")
 text = "Lobby"
 
-[connection signal="pressed" from="VBoxContainer/HBoxStart/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxStart/Lobby" to="." method="_on_lobby_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxLost/Restart" to="." method="_on_restart_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxLost/Lobby" to="." method="_on_lobby_pressed"]
+[connection signal="pressed" from="InstructionsContainer/HBoxStart/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="InstructionsContainer/HBoxStart/Lobby" to="." method="_on_lobby_pressed"]
+[connection signal="pressed" from="InstructionsContainer/HBoxLost/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="InstructionsContainer/HBoxLost/Lobby" to="." method="_on_lobby_pressed"]

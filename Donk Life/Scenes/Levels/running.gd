@@ -2,7 +2,6 @@ extends Node2D
 
 @onready var grass: TextureRect = $Backgrounds/grass
 @onready var backgrounds: Parallax2D = $Backgrounds
-@onready var points_label: Label = $"Points Label"
 @onready var playing_ap: AnimationPlayer = %PlayingAP
 @onready var track_ap: AnimationPlayer = %TrackAP
 @onready var wagon_ap: AnimationPlayer = %WagonAP
@@ -12,9 +11,6 @@ extends Node2D
 @onready var player: CharacterBody2D = $Player
 
 @export var SCROLL_SPEED := 600
-var points := 0.0
-var points_rate := 50.0
-var counting : bool = true
 
 var width : float
 var next_background
@@ -27,7 +23,6 @@ var note_sounds : Dictionary = {
 }
 
 func _ready() -> void:
-	counting = false
 	backgrounds.repeat_size.x = grass.size.x * backgrounds.scale.x
 	SignalBus.minigame_lost.connect(minigame_lost)
 	SignalBus.minigame_start.connect(minigame_start)
@@ -35,13 +30,10 @@ func _ready() -> void:
 	# SignalBus.spawn_note.emit("high")  # TEST NOTE
 
 func _process(delta: float) -> void:
-	points_label.text = str(int(points))
-	if counting:
-		points += 50 * delta
+	pass
 
 func minigame_start():
-	counting = true
-	track_ap.play("track_6")
+	track_ap.play("track")
 
 func minigame_lost():
 	track_ap.stop()
@@ -49,10 +41,9 @@ func minigame_lost():
 	death_sound.play()
 	var tween = get_tree().create_tween()
 	player.set_collision_mask_value(1, false)
+	player.set_collision_mask_value(3, false)
 	player.set_collision_layer_value(1, false)
 	tween.tween_property(player, "rotation_degrees", 180, 1.0)
-	tween.tween_property(player, "position:y", 1600, 0.5).set_trans(Tween.TRANS_CUBIC)
-	counting = false
 	
 
 
@@ -87,12 +78,14 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_notes_killbox_body_entered(body: Node2D) -> void:
-	if body.is_in_group("note"):
+	if body.is_in_group("note") or body.is_in_group("coin"):
 		#print("note deleted")
 		body.queue_free()
 
 
 func _on_track_ap_animation_finished(_anim_name: StringName) -> void:
-	track_ap.speed_scale *= 1.1
-	points_rate *= 1.2
+	track_ap.speed_scale *= 1.05
+	background_music.pitch_scale *= 1.05
+	note_sound_player.pitch_scale *= 1.05
+	SignalBus.points_rate_increase.emit()
 	track_ap.play("track")

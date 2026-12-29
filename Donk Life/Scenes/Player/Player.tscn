@@ -500,7 +500,8 @@ shape = SubResource("CircleShape2D_t2dwb")
 debug_color = Color(0.8768931, 0.3260766, 0.278143, 0.41960785)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1126870941]
-collision_mask = 2
+collision_layer = 2
+collision_mask = 13
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Hitbox" unique_id=1923683358]
 shape = SubResource("CircleShape2D_t2dwb")
