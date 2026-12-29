@@ -6,11 +6,10 @@ extends CanvasLayer
 var is_fullscreen = true
 signal back_button_pressed
 
-func _ready() -> void:
 
-	%MusicSlider.value = (GameManager.cfg.get_value("Audio","Volume_Music",1))/100
-	%SFXSlider.value = GameManager.vol_SFX
-	print(%MusicSlider.value)
+func _ready() -> void:
+	%MusicSlider.value = db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music"))) * 100
+	%SFXSlider.value = db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX"))) * 100
 	
 
 func button_handeler(idx : int): 
@@ -30,10 +29,7 @@ func button_handeler(idx : int):
 		GameManager.cfg.clear()
 		get_tree().change_scene_to_file("res://Scenes/Splash/UIS_splash.tscn")
 
-
-
-func _on_music_slider_value_changed(value: float) -> void:
-	pass
-
-func _on_sfx_slider_value_changed(value: float) -> void:
-	pass # Replace with function body.
+func set_music_vol(value: float):
+	GameManager.set_volume("Music", value)
+func set_sfx_vol(value:float): 
+	GameManager.set_volume("SFX",value)

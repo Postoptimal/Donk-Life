@@ -17,6 +17,9 @@ var racism:      int
 var target_scene: String
 var scene: PackedScene = preload("uid://bjw5yg0uqdqnr") #trans.tscn uid
 
+func _ready(): 
+	boot_config()
+
 func loadscene(SceneUID: String) -> void:
 	var packed_scene = load(SceneUID)
 	if packed_scene:
@@ -27,15 +30,15 @@ func loadscene(SceneUID: String) -> void:
 func boot_config() -> void:
 	if FileAccess.file_exists("user://player.cfg"):
 		cfg.load("user://Config.cfg")
-		vol_SFX = cfg.get_value("Audio","Volume_SFX",1)
-		vol_music = cfg.get_value("Audio","Volume_Music",1)
+		vol_SFX = cfg.get_value("Audio","SFX",1)
+		vol_music = cfg.get_value("Audio","Music",1)
 		energy = cfg.get_value("Player","Energy",1)
 		skill_climb = cfg.get_value("Player","Climb",1)
 		skill_run = cfg.get_value("Player","Run",1)
 		skill_swim = cfg.get_value("Player","Swim",1)
 	else:
-		cfg.set_value("Audio","Volume_SFX",50)
-		cfg.set_value("Audio","Volume_Music",50)
+		cfg.set_value("Audio","SFX",50)
+		cfg.set_value("Audio","Music",50)
 		cfg.set_value("Player","Energy",10)
 		cfg.set_value("Player","Climb",10)
 		cfg.set_value("Player","Run",10)
@@ -44,3 +47,11 @@ func boot_config() -> void:
 		cfg.save("user://player.cfg")
 		
 	cfg.unreference()
+
+func set_volume(type: String, value: float): 
+	var idx = AudioServer.get_bus_index(type)
+	if value <= 0.001: 
+		AudioServer.set_bus_mute(idx,true)
+	else: 
+		AudioServer.set_bus_volume_db(idx,linear_to_db(value))
+	
