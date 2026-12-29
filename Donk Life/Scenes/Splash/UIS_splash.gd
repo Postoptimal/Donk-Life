@@ -14,8 +14,6 @@ func _on_button_pressed() -> void:
 func _on_settings_pressed() -> void:
 	%uis_settings.visible = !%uis_settings.visible
 	%VBoxContainer.visible = !%VBoxContainer.visible
-	print("meow")
-
 func _on_button_mouse_entered()   -> void: $VBoxContainer/Button.offset_transform_rotation = -0.07
 func _on_button_mouse_exited()    -> void: $VBoxContainer/Button.offset_transform_rotation = 0.00
 func _on_settings_mouse_entered() -> void: $VBoxContainer/Settings.offset_transform_rotation = -0.07

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://hjswwggke04k" path="res://Scenes/Levels/running.gd" id="1_h4kyv"]
 [ext_resource type="AudioStream" uid="uid://7mk6orujgsg7" path="res://Assets/Music/Running/Bardtholodonk background.wav" id="2_pp226"]
-[ext_resource type="Texture2D" uid="uid://dydx3kk2gh1g5" path="res://Assets/Grass.PNG" id="2_to82j"]
 [ext_resource type="AudioStream" uid="uid://dxlslmdt3iyo8" path="res://Assets/Music/Running/Bardtholodonk panflute-High2+.wav" id="3_hkid2"]
 [ext_resource type="Texture2D" uid="uid://dv7n8ypwg3emp" path="res://Assets/Running/Ground.png" id="3_wy6p6"]
 [ext_resource type="AudioStream" uid="uid://cc2a55ehor4g6" path="res://Assets/Music/Running/Bardtholodonk panflute-Mid2+.wav" id="4_tuomh"]
@@ -485,7 +484,6 @@ repeat_times = 2
 offset_top = 258.0
 offset_right = 1920.0
 offset_bottom = 860.0
-texture = ExtResource("2_to82j")
 metadata/_edit_use_anchors_ = true
 
 [node name="ground" type="TextureRect" parent="Backgrounds" unique_id=7080750]
