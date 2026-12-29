@@ -1,4 +1,4 @@
-class_name SwimObstacle extends StaticBody2D
+class_name SwimObstacle extends AnimatableBody2D
 
 var velocity: float = 0.0; ## Speed at which it moves, determined by the minigame's code
 
