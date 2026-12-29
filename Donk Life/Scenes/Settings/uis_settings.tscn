@@ -119,3 +119,4 @@ DATA?"
 
 [connection signal="value_changed" from="uis_settings/Panel/MarginContainer/VBoxContainer/Music/MusicSlider" to="." method="set_music_vol"]
 [connection signal="value_changed" from="uis_settings/Panel/MarginContainer/VBoxContainer/SFX/SFXSlider" to="." method="set_sfx_vol"]
+[connection signal="pressed" from="uis_settings/Panel/MarginContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="button_handeler" binds= [0]]
