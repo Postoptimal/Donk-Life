@@ -7,11 +7,13 @@ var vol_SFX: int
 var vol_music: int
 
 # Player Stats
-var energy:      int
-var skill_climb: int
-var skill_run:   int
-var skill_swim:  int
+var energy:      float = 0
+var skill_climb: float = 0
+var skill_run:   float = 0
+var skill_swim:  float = 0
 var racism:      int
+var active_control: bool = false
+var wealth : int = 0
 
 # Scene Swapping
 var target_scene: String

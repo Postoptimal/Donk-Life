@@ -36,19 +36,19 @@ func _on_cust_input_event(viewport: Node, event: InputEvent, shape_idx: int, are
 	match area:
 		0:
 			text = "Racing"
-			level = Racing
+			level = "uid://c1jbwtc28aeoi"
 		1:
 			text = "Running"
-			level = Running
+			level = "uid://cuad0bw5oh3or"
 		2:
 			text = "Climbing"
-			level = Climbing
+			level = "uid://m7l6qsrj8k41"
 		3:
 			text = "Swimming"
-			level = Swimming
+			level = "uid://d2a3np5pxolqs"
 		_:
 			text = "Menu"
-			level = Menu
+			level = "uid://c4iq6kk17dfq1"
 	print(text)
 	GameManager.loadscene(level)
 

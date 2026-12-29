@@ -1,8 +1,8 @@
 class_name Player extends CharacterBody2D
 
 # Nodes
-@onready var cooldown_label: Label = $"../CooldownLabel" # temporary
-@onready var player_label: Label = $"../PlayerLabel" # also temporary
+#@onready var cooldown_label: Label = $"../CooldownLabel" # temporary
+#@onready var player_label: Label = $"../PlayerLabel" # also temporary
 
 
 @onready var player_animation: AnimationPlayer = $AnimationPlayer
@@ -43,18 +43,17 @@ enum SwimState {SKY, SURFACE, UNDERWATER}
 # SWIMMING Mode ------------------------------------------------------------------------------------
 ## All the required code for when the player is in the mode SWIMMING.
 func swim_controls() -> void:
-	cooldown_label.text = "%.2f" % swim_cooldown_timer
+	#cooldown_label.text = "%.2f" % swim_cooldown_timer
 	update_swim_state()
 	swim_horizontal_movement()
 	swim_jump()
 	swim_dive()
 	swim_forces()
 	
-	# label temporary, for debugging and tweaking values
-	var player_label_dict = {"h": global_position.y, "v": velocity.y, "a": acceleration.y}
-	player_label.text = """Height: {h}
-	Velocity: {v}
-	Acceleration: {a}""".format(player_label_dict)
+	#var player_label_dict = {"h": global_position.y, "v": velocity.y, "a": acceleration.y}
+	#player_label.text = """Height: {h}
+	#Velocity: {v}
+	#Acceleration: {a}""".format(player_label_dict)
 	
 	# cooldown timer
 	if swim_cooldown_timer > 0:
@@ -113,6 +112,8 @@ enum RunState {RUN, JUMP}
 
 func run_controls(delta:float):
 	update_run_state()
+	if not GameManager.active_control:
+		return
 	run_horizontal_movement(delta)
 	run_jump()
 	
@@ -149,7 +150,6 @@ func run_jump() -> void:
 
 
 # MAIN
-
 func update_player_mode(mode:String):
 	if mode == "racing":
 		player_mode = PlayerMode.RACING
@@ -186,3 +186,6 @@ func _physics_process(delta: float) -> void:
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("note"):
 		SignalBus.minigame_lost.emit()
+	if body.is_in_group("coin"):
+		SignalBus.coin_collected.emit()
+		body.queue_free()
