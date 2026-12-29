@@ -16,7 +16,6 @@ enum PlayerMode {RACING, SWIMMING, RUNNING, CLIMBING}
 # Variables
 
 @export var run_gravity: float = 2000
-@export var swim_gravity : float = 2000
 var run_state : int = RunState.RUN
 @export var init_global_pos: Vector2 = Vector2(160, 750)
 var acceleration: Vector2 = Vector2.ZERO ## Results in changes in velocity (this is changed in script depending on the situation)
@@ -28,6 +27,7 @@ var acceleration: Vector2 = Vector2.ZERO ## Results in changes in velocity (this
 # SWIMMING Mode
 @export_group("Swimming")
 @export var SWIM_COOLDOWN: float = 0.5 ## Max detection cooldown after jumping or diving
+@export var swim_gravity : float = 2000
 @export var jump_strength: float = 1
 @export var dive_strength: float = 1
 @export var swim_speed: float = 1 # horizontal
@@ -40,6 +40,7 @@ var swim_cooldown_timer: float = 0 ## Prevent detection for short period after j
 @export var surface_range_y: float = 20
 enum SwimState {SKY, SURFACE, UNDERWATER}
 
+# SWIMMING Mode ------------------------------------------------------------------------------------
 ## All the required code for when the player is in the mode SWIMMING.
 func swim_controls() -> void:
 	#cooldown_label.text = "%.2f" % swim_cooldown_timer
@@ -96,6 +97,8 @@ func swim_forces() -> void:
 		SwimState.SKY: acceleration.y = swim_gravity
 		SwimState.UNDERWATER: acceleration.y = -1 * BUOYANCY_RATIO * swim_gravity
 		SwimState.SURFACE:
+			# only reset speed to zero if at surface AFTER dive/jump
+			# i.e. after cooldown is finished.
 			if swim_cooldown_timer <= 0:
 				velocity.y = 0
 				global_position.y = surface_y
@@ -173,8 +176,10 @@ func _physics_process(delta: float) -> void:
 		PlayerMode.RACING: pass
 		PlayerMode.SWIMMING: swim_controls()
 		PlayerMode.RUNNING: run_controls(delta)
+	
+	# NOTE: in each control, set acceleration.y = (desired gravity)
 	if not is_on_floor():
-		velocity += Vector2.DOWN * run_gravity * delta
+		velocity += Vector2.DOWN * acceleration.y * delta
 	move_and_slide()
 
 

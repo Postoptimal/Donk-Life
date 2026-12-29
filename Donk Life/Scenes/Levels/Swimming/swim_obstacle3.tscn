@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://dhfkvoqcflecj" path="res://Scenes/Levels/Swimming/swim_obstacle.gd" id="1_5ux67"]
 [ext_resource type="Texture2D" uid="uid://biiqxrvxead7d" path="res://Assets/Lobby/Placeholders/Mountain.PNG" id="2_odf0i"]
 
-[node name="SwimObstacle3" type="StaticBody2D" unique_id=668432482]
+[node name="SwimObstacle3" type="AnimatableBody2D" unique_id=328679034]
 collision_mask = 7
+sync_to_physics = false
 script = ExtResource("1_5ux67")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=559021534]
