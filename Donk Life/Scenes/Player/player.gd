@@ -7,6 +7,7 @@ class_name Player extends CharacterBody2D
 
 @onready var player_animation: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
+@onready var swim_sprite: AnimatedSprite2D = $Sprite/CanvasGroup/Swim
 var state_machine
 
 # Mode selection
@@ -116,6 +117,7 @@ func run_controls(delta:float):
 		return
 	run_horizontal_movement(delta)
 	run_jump()
+	run_forces()
 	
 ## Updates whether player is running, or in the air.
 func update_run_state():
@@ -142,6 +144,10 @@ func run_jump() -> void:
 	if input_jump and run_state == RunState.RUN:
 		velocity.y = -1 * run_jump_strength
 		
+func run_forces() -> void:
+	match run_state:
+		RunState.JUMP: acceleration.y = run_gravity
+		RunState.RUN: acceleration.y = 0
 	
 # CLIMBING Mode
 @export_group("Climbing")
@@ -155,6 +161,8 @@ func update_player_mode(mode:String):
 		player_mode = PlayerMode.RACING
 	elif mode == "swimming":
 		player_mode = PlayerMode.SWIMMING
+		global_position = init_global_pos
+		swim_sprite.show()
 	elif mode == "running":
 		player_mode = PlayerMode.RUNNING
 	elif mode == "climbing":
@@ -165,7 +173,6 @@ func update_player_mode(mode:String):
 func _ready() -> void:
 	SignalBus.player_movement_state.connect(update_player_mode)
 	state_machine = animation_tree["parameters/playback"]
-	global_position = init_global_pos
 	swim_cooldown_timer = 0
 
 func _process(_delta: float) -> void:

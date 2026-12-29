@@ -29,9 +29,6 @@ func _ready() -> void:
 	SignalBus.player_movement_state.emit("running")
 	# SignalBus.spawn_note.emit("high")  # TEST NOTE
 
-func _process(delta: float) -> void:
-	pass
-
 func minigame_start():
 	track_ap.play("track")
 

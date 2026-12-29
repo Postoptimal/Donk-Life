@@ -10,8 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://cbax1sxehq1dd" path="res://Assets/Palettes/Default.png" id="4_i5acl"]
 [ext_resource type="Texture2D" uid="uid://betmbqnooa60i" path="res://Assets/Player/Right_Leg.png" id="5_825xp"]
 [ext_resource type="Texture2D" uid="uid://bd2yc2xatqng7" path="res://Assets/Palettes/Red.png" id="6_0kmp4"]
-[ext_resource type="Texture2D" uid="uid://57r58u6uiuig" path="res://Assets/Player/Swimming sheet.png" id="6_4wape"]
 [ext_resource type="Texture2D" uid="uid://cf2uwtc1jj0rp" path="res://Assets/Player/Tail.png" id="6_t26db"]
+[ext_resource type="Texture2D" uid="uid://d2boyeak4qlup" path="res://Assets/Player/Swimming/1.png" id="12_0u84n"]
+[ext_resource type="Texture2D" uid="uid://0ky4dc465y6w" path="res://Assets/Player/Swimming/2.png" id="13_esmjy"]
+[ext_resource type="Texture2D" uid="uid://c68convx2dsid" path="res://Assets/Player/Swimming/Frame_3.png" id="14_6tu5v"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w51f7"]
 shader = ExtResource("2_825xp")
@@ -43,29 +45,17 @@ shader_parameter/original = SubResource("CompressedTexture2D_i5acl")
 shader_parameter/new_palette = SubResource("CompressedTexture2D_0kmp4")
 shader_parameter/colors_count = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t26db"]
-atlas = ExtResource("6_4wape")
-region = Rect2(0, 0, 1000, 1000)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fk5o5"]
-atlas = ExtResource("6_4wape")
-region = Rect2(1000, 0, 1000, 1000)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_825xp"]
-atlas = ExtResource("6_4wape")
-region = Rect2(0, 1000, 1000, 1000)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_xef34"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t26db")
+"texture": ExtResource("12_0u84n")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fk5o5")
+"texture": ExtResource("13_esmjy")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_825xp")
+"texture": ExtResource("14_6tu5v")
 }],
 "loop": 1,
 "name": &"default",
@@ -483,8 +473,7 @@ position = Vector2(-20.000004, 28)
 scale = Vector2(0.23849995, 0.19349995)
 sprite_frames = SubResource("SpriteFrames_xef34")
 autoplay = "default"
-frame = 2
-frame_progress = 0.42584273
+frame_progress = 0.2662064
 offset = Vector2(79.66458, -253.23004)
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=2102997857]

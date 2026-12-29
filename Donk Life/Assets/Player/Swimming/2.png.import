@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dydx3kk2gh1g5"
-path="res://.godot/imported/Background_grass.PNG-f130c2caa0b9d3192d266e08b763aa3b.ctex"
+uid="uid://0ky4dc465y6w"
+path="res://.godot/imported/2.png-ee5fc3da5e8f6c4dc96ad2ca9fb9c0b1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Background_grass.PNG"
-dest_files=["res://.godot/imported/Background_grass.PNG-f130c2caa0b9d3192d266e08b763aa3b.ctex"]
+source_file="res://Assets/Player/Swimming/2.png"
+dest_files=["res://.godot/imported/2.png-ee5fc3da5e8f6c4dc96ad2ca9fb9c0b1.ctex"]
 
 [params]
 

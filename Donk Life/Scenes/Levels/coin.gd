@@ -4,7 +4,7 @@ enum CoinMode {SWIMMING, RUNNING, CLIMBING}
 @export var coin_mode: CoinMode
 @onready var spawn_timer: Timer = $SpawnTimer
 
-var move_speed = 200
+var move_speed = 175
 
 var is_template : bool =true
 

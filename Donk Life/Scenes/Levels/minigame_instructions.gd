@@ -59,20 +59,22 @@ func _process(delta: float) -> void:
 
 func minigame_lost():
 	counting = false
-	points_amount.text = str(int(points))
-	coins_amount.text = str(coins)
-	GameManager.wealth += coins
-	var skill_increase = points/750
-	print("skill increased by: "+str(skill_increase))
-	match minigame:
-		Minigame.RUNNING: GameManager.skill_climb += skill_increase
-		Minigame.SWIMMING: GameManager.skill_swim += skill_increase
-		Minigame.CLIMBING: GameManager.skill_climb += skill_increase
-	h_box_start.hide()
-	points_label.hide()
-	h_box_lost.show()
-	instructions.show()
-	statistics_container.show()
+	if points != 0:
+		points_amount.text = str(int(points))
+		coins_amount.text = str(coins)
+		GameManager.wealth += coins
+		var skill_increase = points/750
+		print("skill increased by: "+str(skill_increase))
+		match minigame:
+			Minigame.RUNNING: GameManager.skill_climb += skill_increase
+			Minigame.SWIMMING: GameManager.skill_swim += skill_increase
+			Minigame.CLIMBING: GameManager.skill_climb += skill_increase
+		points = 0
+		h_box_start.hide()
+		points_label.hide()
+		h_box_lost.show()
+		instructions.show()
+		statistics_container.show()
 
 func points_rate_increase():
 	points_rate *= 1.2
