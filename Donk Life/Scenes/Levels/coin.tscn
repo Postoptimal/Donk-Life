@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bmw55m4wa8gig"]
+
+[ext_resource type="Script" uid="uid://s55tbgt3adiw" path="res://Scenes/Levels/coin.gd" id="1_eufja"]
+[ext_resource type="Texture2D" uid="uid://dogndf02c1ie5" path="res://Assets/Misc/Coin/Coin4.png" id="1_v72l0"]
+[ext_resource type="Texture2D" uid="uid://dkx2uu5giiuc7" path="res://Assets/Misc/Coin/Coin3.png" id="2_eufja"]
+[ext_resource type="Texture2D" uid="uid://dnequg65fkohm" path="res://Assets/Misc/Coin/Coin2.png" id="3_xuaqi"]
+[ext_resource type="Texture2D" uid="uid://d1ox1os3v3s1m" path="res://Assets/Misc/Coin/Coin1.png" id="4_xt5ds"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o6jfm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_v72l0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_eufja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xuaqi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xt5ds")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cnsdi"]
+radius = 156.20499
+
+[node name="Coin" type="CharacterBody2D" unique_id=1195471822 groups=["coin"]]
+scale = Vector2(0.23, 0.23)
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_eufja")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1015871397]
+sprite_frames = SubResource("SpriteFrames_o6jfm")
+autoplay = "default"
+frame_progress = 0.69549686
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1587891124]
+wait_time = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1423510018]
+shape = SubResource("CircleShape2D_cnsdi")
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
