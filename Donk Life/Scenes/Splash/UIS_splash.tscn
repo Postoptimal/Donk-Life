@@ -373,6 +373,7 @@ libraries/ = SubResource("AnimationLibrary_fk5o5")
 autoplay = &"idle"
 
 [node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=863056186 groups=["Menu Items"]]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -429,7 +430,14 @@ scale = Vector2(1.67, 1.67)
 texture = ExtResource("17_iaqlc")
 
 [node name="uis_settings" parent="." unique_id=1606820884 groups=["Menu Items"] instance=ExtResource("19_vqfxo")]
+unique_name_in_owner = true
 visible = false
+
+[node name="uis_settings" parent="uis_settings" index="0" unique_id=695877562]
+offset_left = 670.0
+offset_top = 320.0
+offset_right = -450.0
+offset_bottom = -140.0
 
 [node name="uis_presentation" parent="." unique_id=1845990317 instance=ExtResource("18_pmcif")]
 visible = false
@@ -441,9 +449,13 @@ bus = &"SFX"
 autoplay = true
 bus = &"Music"
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=35194900]
+
 [connection signal="mouse_entered" from="VBoxContainer/Button" to="." method="_on_button_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/Button" to="." method="_on_button_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="mouse_entered" from="VBoxContainer/Settings" to="." method="_on_settings_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer/Settings" to="." method="_on_settings_mouse_exited"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+
+[editable path="uis_settings"]

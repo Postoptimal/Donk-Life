@@ -1,26 +1,122 @@
 [gd_scene format=3 uid="uid://mw8ejjkh1jvy"]
 
 [ext_resource type="Script" uid="uid://dsqex3salhuri" path="res://Scenes/Settings/uis_settings.gd" id="1_fke3n"]
+[ext_resource type="FontFile" uid="uid://ch3nnpi1tnfcq" path="res://Assets/Fonts/DarumadropOne-Regular.ttf" id="2_5isd2"]
+[ext_resource type="Theme" uid="uid://c53b5uj4tkxu7" path="res://Assets/Theme/Theme.tres" id="2_6u3hm"]
+[ext_resource type="Texture2D" uid="uid://blab2o537i1j3" path="res://Assets/UI/ArrowBack/Arrow_Back.svg" id="4_r1r4q"]
+[ext_resource type="Texture2D" uid="uid://blyijd2pfgasm" path="res://Assets/UI/ArrowBack/ArrowBack_Pressed.svg" id="5_uto64"]
+[ext_resource type="Texture2D" uid="uid://c0nusdxbwh3ya" path="res://Assets/UI/ArrowBack/Arrow_Back_Hovered.svg" id="6_awj11"]
 
-[node name="uis_settings" type="CanvasLayer" unique_id=1606820884]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1640505462]
 script = ExtResource("1_fke3n")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=614951094]
-custom_minimum_size = Vector2(0, 300)
-anchors_preset = 12
-anchor_top = 1.0
+[node name="uis_settings" type="PanelContainer" parent="." unique_id=695877562]
+propagate_maximum_size = false
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 0
-color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme = ExtResource("2_6u3hm")
+metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="." unique_id=2022733827]
-offset_left = 50.0
-offset_top = 510.0
-offset_right = 1870.0
-offset_bottom = 569.0
-theme_override_font_sizes/font_size = 43
-text = "Here is the settings"
+[node name="Panel" type="VBoxContainer" parent="uis_settings" unique_id=1153457356]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="uis_settings/Panel" unique_id=2080352374]
+layout_mode = 2
+theme = ExtResource("2_6u3hm")
+theme_override_fonts/font = ExtResource("2_5isd2")
+theme_override_font_sizes/font_size = 56
+text = "SETTINGS"
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="uis_settings/Panel" unique_id=176202920]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="uis_settings/Panel/MarginContainer" unique_id=767021093]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="FullScreen" type="HBoxContainer" parent="uis_settings/Panel/MarginContainer/VBoxContainer" unique_id=584941124]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Label" type="Label" parent="uis_settings/Panel/MarginContainer/VBoxContainer/FullScreen" unique_id=1539037519]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "FULLSCREEN"
+
+[node name="CheckBox" type="CheckBox" parent="uis_settings/Panel/MarginContainer/VBoxContainer/FullScreen" unique_id=842377430]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+
+[node name="Music" type="HBoxContainer" parent="uis_settings/Panel/MarginContainer/VBoxContainer" unique_id=172657049]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="Label" type="Label" parent="uis_settings/Panel/MarginContainer/VBoxContainer/Music" unique_id=786254420]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="uis_settings/Panel/MarginContainer/VBoxContainer/Music" unique_id=702828098]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 4
+
+[node name="SFX" type="HBoxContainer" parent="uis_settings/Panel/MarginContainer/VBoxContainer" unique_id=126679126]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 178
+
+[node name="Label" type="Label" parent="uis_settings/Panel/MarginContainer/VBoxContainer/SFX" unique_id=1884362883]
+layout_mode = 2
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="uis_settings/Panel/MarginContainer/VBoxContainer/SFX" unique_id=903075446]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="uis_settings/Panel/MarginContainer/VBoxContainer" unique_id=1847989193]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+alignment = 1
+
+[node name="BackButton" type="TextureButton" parent="uis_settings/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=550567912]
+layout_mode = 2
+size_flags_horizontal = 2
+texture_normal = ExtResource("4_r1r4q")
+texture_pressed = ExtResource("5_uto64")
+texture_hover = ExtResource("6_awj11")
+
+[node name="ResetDataButton" type="Button" parent="uis_settings/Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=300031387]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_6u3hm")
+theme_override_font_sizes/font_size = 44
+text = "RESET
+DATA?"
+
+[connection signal="value_changed" from="uis_settings/Panel/MarginContainer/VBoxContainer/Music/MusicSlider" to="." method="set_music_vol"]
+[connection signal="value_changed" from="uis_settings/Panel/MarginContainer/VBoxContainer/SFX/SFXSlider" to="." method="set_sfx_vol"]
+[connection signal="pressed" from="uis_settings/Panel/MarginContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="button_handeler" binds= [0]]
