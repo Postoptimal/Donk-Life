@@ -477,7 +477,6 @@ texture = ExtResource("4_fk5o5")
 offset = Vector2(150.1364, -193.81833)
 
 [node name="Swim" type="AnimatedSprite2D" parent="Sprite/CanvasGroup" unique_id=1489140566]
-visible = false
 material = SubResource("ShaderMaterial_4qx6x")
 use_parent_material = true
 position = Vector2(-20.000004, 28)
