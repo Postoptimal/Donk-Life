@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bo5yl1cvb31ta"]
 
 [ext_resource type="Script" uid="uid://dhfkvoqcflecj" path="res://Scenes/Levels/Swimming/swim_obstacle.gd" id="1_y7ogc"]
-[ext_resource type="Texture2D" uid="uid://biiqxrvxead7d" path="res://Assets/Lobby/Placeholders/Mountain.PNG" id="2_558eo"]
+[ext_resource type="Texture2D" uid="uid://bbcso06ynjj20" path="res://Assets/Swimming/Island.PNG" id="2_y7ogc"]
 
 [node name="SwimObstacle2" type="AnimatableBody2D" unique_id=547238554]
 collision_mask = 7
@@ -9,11 +9,11 @@ sync_to_physics = false
 script = ExtResource("1_y7ogc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=559021534]
-position = Vector2(-18.660004, -244.41003)
-scale = Vector2(1.3, 1.3)
-texture = ExtResource("2_558eo")
+position = Vector2(-1, -258)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_y7ogc")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=310869900]
 position = Vector2(-15.660004, -258.41003)
 scale = Vector2(1.3, 1.3)
-polygon = PackedVector2Array(-151, 249, -145, 150, -80, -110, -4, -230, 93, -92, 132, 66, 185, 251)
+polygon = PackedVector2Array(-156.41539, 246.46927, -145, 150, -95.646164, -53.530746, 8.969234, -228.91539, 99.73847, -84.3, 145.89232, 57.23848, 182.04617, 246.46927)
