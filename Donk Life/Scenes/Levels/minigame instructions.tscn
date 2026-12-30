@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://lvbpioc15vjc"]
 
 [ext_resource type="Script" uid="uid://bwmbnealywo05" path="res://Scenes/Levels/minigame_instructions.gd" id="1_cnsdi"]
-[ext_resource type="Theme" uid="uid://cxb7gwdeh4aoe" path="res://Resources/instuctions button.tres" id="1_qa4h0"]
+[ext_resource type="Theme" uid="uid://c53b5uj4tkxu7" path="res://Assets/Theme/Theme.tres" id="2_885w0"]
+
+[sub_resource type="Theme" id="Theme_cnsdi"]
+Button/font_sizes/font_size = 94
 
 [node name="Minigame Instructions" type="CanvasLayer" unique_id=545555557]
 follow_viewport_enabled = true
@@ -12,6 +15,8 @@ offset_left = 14.0
 offset_top = 7.0
 offset_right = 277.0
 offset_bottom = 134.0
+theme = ExtResource("2_885w0")
+theme_type_variation = &"PointsDisplay"
 theme_override_font_sizes/font_size = 52
 text = "POINTS"
 horizontal_alignment = 1
@@ -37,6 +42,7 @@ alignment = 1
 
 [node name="Main" type="PanelContainer" parent="InstructionsContainer" unique_id=134145174]
 layout_mode = 2
+theme = ExtResource("2_885w0")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="InstructionsContainer/Main" unique_id=1547292383]
 layout_mode = 2
@@ -45,6 +51,8 @@ alignment = 1
 
 [node name="Title" type="Label" parent="InstructionsContainer/Main/VBoxContainer" unique_id=1806415585]
 layout_mode = 2
+theme = ExtResource("2_885w0")
+theme_type_variation = &"PointsDisplayInPanel"
 theme_override_font_sizes/font_size = 62
 text = "MINIGAME TITLE"
 horizontal_alignment = 1
@@ -52,7 +60,7 @@ horizontal_alignment = 1
 [node name="Instructions" type="Label" parent="InstructionsContainer/Main/VBoxContainer" unique_id=1949259541]
 layout_mode = 2
 size_flags_vertical = 1
-theme_override_font_sizes/font_size = 53
+theme_override_font_sizes/font_size = 48
 text = "*instructions here. No need to try too hard on the description because it's getting formatted real good later on*"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -70,13 +78,17 @@ alignment = 1
 
 [node name="Coins Earned" type="Label" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Coins" unique_id=2070319410]
 layout_mode = 2
-theme_override_font_sizes/font_size = 62
+theme = ExtResource("2_885w0")
+theme_type_variation = &"PointsDisplayInPanel"
+theme_override_font_sizes/font_size = 48
 text = "Coins earned: "
 horizontal_alignment = 1
 
 [node name="Coins Amount" type="Label" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Coins" unique_id=1001088229]
 layout_mode = 2
-theme_override_font_sizes/font_size = 62
+theme = ExtResource("2_885w0")
+theme_type_variation = &"PointsDisplayInPanel"
+theme_override_font_sizes/font_size = 48
 text = "6767"
 horizontal_alignment = 1
 
@@ -86,14 +98,18 @@ alignment = 1
 
 [node name="Points Earned" type="Label" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Points" unique_id=1735794164]
 layout_mode = 2
-theme_override_font_sizes/font_size = 62
+theme = ExtResource("2_885w0")
+theme_type_variation = &"PointsDisplayInPanel"
+theme_override_font_sizes/font_size = 48
 text = "Points earned: "
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Points Amount" type="Label" parent="InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Points" unique_id=1126208483]
 layout_mode = 2
-theme_override_font_sizes/font_size = 62
+theme = ExtResource("2_885w0")
+theme_type_variation = &"PointsDisplayInPanel"
+theme_override_font_sizes/font_size = 48
 text = "676767676767"
 horizontal_alignment = 1
 
@@ -105,12 +121,14 @@ alignment = 1
 
 [node name="Start" type="Button" parent="InstructionsContainer/HBoxStart" unique_id=682414172]
 layout_mode = 2
-theme = ExtResource("1_qa4h0")
+theme = ExtResource("2_885w0")
+theme_type_variation = &"InstructionsButton"
 text = "Start"
 
 [node name="Lobby" type="Button" parent="InstructionsContainer/HBoxStart" unique_id=1312837783]
 layout_mode = 2
-theme = ExtResource("1_qa4h0")
+theme = ExtResource("2_885w0")
+theme_type_variation = &"InstructionsButton"
 text = "Back to Hub"
 
 [node name="HBoxLost" type="HBoxContainer" parent="InstructionsContainer" unique_id=79933909]
@@ -122,12 +140,12 @@ alignment = 1
 
 [node name="Restart" type="Button" parent="InstructionsContainer/HBoxLost" unique_id=203793771]
 layout_mode = 2
-theme = ExtResource("1_qa4h0")
+theme = SubResource("Theme_cnsdi")
 text = "Restart"
 
 [node name="Lobby" type="Button" parent="InstructionsContainer/HBoxLost" unique_id=1360857886]
 layout_mode = 2
-theme = ExtResource("1_qa4h0")
+theme = SubResource("Theme_cnsdi")
 text = "Lobby"
 
 [connection signal="pressed" from="InstructionsContainer/HBoxStart/Start" to="." method="_on_start_pressed"]

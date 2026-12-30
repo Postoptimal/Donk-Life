@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://dsqex3salhuri" path="res://Scenes/Settings/uis_settings.gd" id="1_fke3n"]
 [ext_resource type="FontFile" uid="uid://ch3nnpi1tnfcq" path="res://Assets/Fonts/DarumadropOne-Regular.ttf" id="2_5isd2"]
 [ext_resource type="Theme" uid="uid://c53b5uj4tkxu7" path="res://Assets/Theme/Theme.tres" id="2_6u3hm"]
-[ext_resource type="Texture2D" uid="uid://blab2o537i1j3" path="res://Assets/UI/Arrow_Back.svg" id="4_r1r4q"]
-[ext_resource type="Texture2D" uid="uid://blyijd2pfgasm" path="res://Assets/UI/ArrowBack_Pressed.svg" id="5_uto64"]
-[ext_resource type="Texture2D" uid="uid://c0nusdxbwh3ya" path="res://Assets/UI/Arrow_Back_Hovered.svg" id="6_awj11"]
+[ext_resource type="Texture2D" uid="uid://blab2o537i1j3" path="res://Assets/UI/ArrowBack/Arrow_Back.svg" id="4_r1r4q"]
+[ext_resource type="Texture2D" uid="uid://blyijd2pfgasm" path="res://Assets/UI/ArrowBack/ArrowBack_Pressed.svg" id="5_uto64"]
+[ext_resource type="Texture2D" uid="uid://c0nusdxbwh3ya" path="res://Assets/UI/ArrowBack/Arrow_Back_Hovered.svg" id="6_awj11"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1640505462]
 script = ExtResource("1_fke3n")
