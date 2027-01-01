@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://km06iwdgj42p"]
+
+[ext_resource type="Script" uid="uid://bk5dj53e1edyl" path="res://Scripts/Races/Donkeying Around/race_1_full.gd" id="1_rqd11"]
+[ext_resource type="Texture2D" uid="uid://boom8dqe4h230" path="res://Assets/Racing/Donkeying Around/Donkeying_Around ground.png" id="1_xn6js"]
+[ext_resource type="PackedScene" uid="uid://c80xd5gmsmy1u" path="res://Scenes/Player/Player.tscn" id="2_rqd11"]
+
+[node name="Race1Full" type="Node2D" unique_id=1545418618]
+script = ExtResource("1_rqd11")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=878205731]
+texture_filter = 2
+
+[node name="Sprite2D" type="TextureRect" parent="Floor" unique_id=2031980279]
+texture = ExtResource("1_xn6js")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Floor" unique_id=1675412533]
+polygon = PackedVector2Array(-1, 2154, 817, 2153, 1290, 1869, 1912, 1868, 1912, 669, 1917, 667, 2354, 666, 2370, 673, 3700, 673, 3719, 667, 4315, 667, 4319, 2310, -2, 2314)
+
+[node name="Player" parent="." unique_id=571231792 instance=ExtResource("2_rqd11")]
+position = Vector2(100, 2106)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=192912982]
+offset = Vector2(500, -250)
+position_smoothing_enabled = true

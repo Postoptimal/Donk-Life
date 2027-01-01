@@ -23,7 +23,7 @@ var acceleration: Vector2 = Vector2.ZERO ## Results in changes in velocity (this
 
 # RACING Mode
 @export_group("Racing")
-@export var smth_cool: String = "=]" # placeholder lmao
+@export var base_speed : float = 200
 
 # SWIMMING Mode
 @export_group("Swimming")
@@ -125,6 +125,8 @@ func update_run_state():
 		run_state = RunState.JUMP
 		if player_animation.current_animation != "jump":
 			state_machine.travel("jump")
+			await animation_tree.animation_finished
+			state_machine.travel("fall")
 	else:
 		run_state = RunState.RUN
 		if player_animation.current_animation != "run":
@@ -153,20 +155,22 @@ func run_forces() -> void:
 @export_group("Climbing")
 @export var climb_speed: float = 10
 
-
-
 # MAIN
 func update_player_mode(mode:String):
+	state_machine.start("idle")
 	if mode == "racing":
 		player_mode = PlayerMode.RACING
+		swim_sprite.hide()
 	elif mode == "swimming":
 		player_mode = PlayerMode.SWIMMING
 		global_position = init_global_pos
 		swim_sprite.show()
 	elif mode == "running":
 		player_mode = PlayerMode.RUNNING
+		swim_sprite.hide()
 	elif mode == "climbing":
 		player_mode = PlayerMode.CLIMBING
+		swim_sprite.hide()
 	else:
 		push_error("No player mode found: "+ mode)
 

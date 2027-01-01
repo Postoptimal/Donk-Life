@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://vqvya1omsegs" path="res://Assets/Player/Body.png" id="2_4wape"]
 [ext_resource type="Shader" uid="uid://cd2hkvfk6xc5g" path="res://Scenes/Player/palette_swap.tres" id="2_825xp"]
 [ext_resource type="Shader" uid="uid://bnhf5nuwsntq" path="res://Scenes/Player/outline.gdshader" id="2_fk5o5"]
-[ext_resource type="Texture2D" uid="uid://de1d8woqh8wdg" path="res://Assets/Palettes/Ass blue.png" id="3_i5acl"]
+[ext_resource type="Texture2D" uid="uid://dj3hubisrnbe7" path="res://Assets/Palettes/Ass green.png" id="3_0u84n"]
 [ext_resource type="Texture2D" uid="uid://dsk68qxxr3tif" path="res://Assets/Player/Head.png" id="3_t26db"]
 [ext_resource type="Texture2D" uid="uid://chlsj1o4h5u3v" path="res://Assets/Player/Left_Leg.png" id="4_fk5o5"]
 [ext_resource type="Texture2D" uid="uid://cbax1sxehq1dd" path="res://Assets/Palettes/Default.png" id="4_i5acl"]
@@ -18,7 +18,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w51f7"]
 shader = ExtResource("2_825xp")
 shader_parameter/original = ExtResource("4_i5acl")
-shader_parameter/new_palette = ExtResource("3_i5acl")
+shader_parameter/new_palette = ExtResource("3_0u84n")
 shader_parameter/colors_count = 4
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yk1l4"]
@@ -65,34 +65,64 @@ animations = [{
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0u84n"]
 animation = &"RESET"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_esmjy"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6tu5v"]
+animation = &"idle"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i5acl"]
 animation = &"jump"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = true
+start_offset = 0.0
+loop_mode = 0
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_epg6k"]
 animation = &"run"
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0u84n"]
-xfade_time = 0.1
-switch_mode = 1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i5acl"]
 switch_mode = 1
 advance_expression = "is_on_floor == false"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6tu5v"]
+priority = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_spxdj"]
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0u84n"]
+xfade_time = 0.1
+switch_mode = 1
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0objx"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_w71ue"]
+xfade_time = 0.2
+switch_mode = 1
+advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_esmjy"]
+xfade_time = 0.1
+switch_mode = 1
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_i5acl"]
 states/RESET/node = SubResource("AnimationNodeAnimation_0u84n")
 states/RESET/position = Vector2(172, 170)
-states/Start/position = Vector2(205, 92)
+states/Start/position = Vector2(242, 86)
+states/fall/node = SubResource("AnimationNodeAnimation_esmjy")
+states/fall/position = Vector2(646, 25)
+states/idle/node = SubResource("AnimationNodeAnimation_6tu5v")
+states/idle/position = Vector2(336, 161)
 states/jump/node = SubResource("AnimationNodeAnimation_i5acl")
-states/jump/position = Vector2(339, 100)
+states/jump/position = Vector2(489, 25)
 states/run/node = SubResource("AnimationNodeAnimation_epg6k")
-states/run/position = Vector2(737, 108)
-transitions = ["jump", "run", SubResource("AnimationNodeStateMachineTransition_0u84n"), "run", "jump", SubResource("AnimationNodeStateMachineTransition_i5acl"), "run", "End", SubResource("AnimationNodeStateMachineTransition_6tu5v"), "Start", "jump", SubResource("AnimationNodeStateMachineTransition_esmjy")]
+states/run/position = Vector2(564, 190)
+transitions = ["run", "jump", SubResource("AnimationNodeStateMachineTransition_i5acl"), "run", "End", SubResource("AnimationNodeStateMachineTransition_6tu5v"), "jump", "fall", SubResource("AnimationNodeStateMachineTransition_spxdj"), "fall", "run", SubResource("AnimationNodeStateMachineTransition_0u84n"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_0objx"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_w71ue"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_esmjy")]
 
 [sub_resource type="Animation" id="Animation_fk5o5"]
 length = 0.001
@@ -203,6 +233,107 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(12, 26)]
+}
+
+[sub_resource type="Animation" id="Animation_0u84n"]
+resource_name = "fall"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite/CanvasGroup/Body:position")
+tracks/0/interp = 5
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite/CanvasGroup/RightLeg:rotation")
+tracks/1/interp = 5
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.98611104, -0.34906584, -0.98611104, -0.34906584]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite/CanvasGroup/LeftLeg:rotation")
+tracks/2/interp = 5
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-0.4712389, 0.0, -0.4712389, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite/CanvasGroup/LeftLeg:position")
+tracks/3/interp = 5
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-39.999996, 18.000004)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite/CanvasGroup/Body:rotation")
+tracks/4/interp = 5
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.29670596]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite/CanvasGroup/RightLeg:position")
+tracks/5/interp = 5
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(3.999999, 27.999996)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sprite/CanvasGroup/Body/Tail:rotation")
+tracks/6/interp = 5
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.3, 1.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.77143556, 0.18675023]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sprite/CanvasGroup/Body/Head:rotation")
+tracks/7/interp = 5
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.5, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.012217305, 0.31764993]
 }
 
 [sub_resource type="Animation" id="Animation_t26db"]
@@ -412,6 +543,7 @@ tracks/4/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fk5o5"]
 _data = {
 &"RESET": SubResource("Animation_fk5o5"),
+&"fall": SubResource("Animation_0u84n"),
 &"idle": SubResource("Animation_t26db"),
 &"jump": SubResource("Animation_i5acl"),
 &"run": SubResource("Animation_825xp")
@@ -421,6 +553,7 @@ _data = {
 radius = 43.0
 
 [node name="Player" type="CharacterBody2D" unique_id=571231792 groups=["player"]]
+collision_layer = 2
 script = ExtResource("1_jmcll")
 
 [node name="Sprite" type="Node2D" parent="." unique_id=948178972]
@@ -467,6 +600,7 @@ texture = ExtResource("4_fk5o5")
 offset = Vector2(150.1364, -193.81833)
 
 [node name="Swim" type="AnimatedSprite2D" parent="Sprite/CanvasGroup" unique_id=1489140566]
+visible = false
 material = SubResource("ShaderMaterial_4qx6x")
 use_parent_material = true
 position = Vector2(-20.000004, 28)

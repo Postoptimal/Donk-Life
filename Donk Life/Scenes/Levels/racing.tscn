@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://c1jbwtc28aeoi"]
 
-[ext_resource type="Script" uid="uid://rmj5wi1ox8bx" path="res://Scenes/Levels/racing.gd" id="1_fheqc"]
+[sub_resource type="GDScript" id="GDScript_vmymd"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="Racing" type="Node2D" unique_id=1761791514]
-script = ExtResource("1_fheqc")
+script = SubResource("GDScript_vmymd")

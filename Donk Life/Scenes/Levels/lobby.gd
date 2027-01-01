@@ -45,7 +45,7 @@ func _on_cust_input_event(viewport: Node, event: InputEvent, shape_idx: int, are
 			level = "uid://m7l6qsrj8k41"
 		3:
 			text = "Swimming"
-			level = "uid://d2a3np5pxolqs"
+			level = "uid://chphmur56vbk2"
 		_:
 			text = "Menu"
 			level = "uid://c4iq6kk17dfq1"

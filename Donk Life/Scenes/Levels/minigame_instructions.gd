@@ -1,13 +1,13 @@
 extends CanvasLayer
 
 @onready var instructions: VBoxContainer = $InstructionsContainer
-@onready var minigame_title: Label = $InstructionsContainer/Main/VBoxContainer/Title
-@onready var instructions_label: Label = $InstructionsContainer/Main/VBoxContainer/Instructions
+@onready var minigame_title: Label = $InstructionsContainer/Main/MarginContainer/VBoxContainer/Title
+@onready var instructions_label: Label = $InstructionsContainer/Main/MarginContainer/VBoxContainer/Instructions
 @onready var h_box_start: HBoxContainer = %HBoxStart
 @onready var h_box_lost: HBoxContainer = %HBoxLost
 @onready var statistics_container: VBoxContainer = %StatisticsContainer
-@onready var coins_amount: Label = $"InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Coins/Coins Amount"
-@onready var points_amount: Label = $"InstructionsContainer/Main/VBoxContainer/StatisticsContainer/Points/Points Amount"
+@onready var coins_amount: Label = $"InstructionsContainer/Main/MarginContainer/VBoxContainer/StatisticsContainer/Coins/Coins Amount"
+@onready var points_amount: Label = $"InstructionsContainer/Main/MarginContainer/VBoxContainer/StatisticsContainer/Points/Points Amount"
 @onready var points_label: Label = $"Points Label"
 
 var points := 0.0
